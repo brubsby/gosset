@@ -1,0 +1,287 @@
+v000: baseline save /Wed Jun 19 18:12:32 EDT 1991
+v001: better design terminations /Wed Jun 19 20:01:03 EDT 1991
+v002: myfgets operating /Wed Jun 19 20:53:20 EDT 1991
+v003: EXIT STDERR remove *.input /Wed Jun 19 21:08:40 EDT 1991
+v004: terminate design working /Wed Jun 19 21:55:45 EDT 1991
+v005: limit time, random pid, cleanups /Thu Jun 20 08:35:54 EDT 1991
+v006: best alg. keeps best with bad vvv. dev/null on stdin /Thu Jun 20 10:34:52 EDT 1991
+v007: idle fixed, extra fixed /Thu Jun 20 13:30:01 EDT 1991
+v008: stdio bug, cd, wait, spheres in interp.h /Fri Jun 21 06:33:59 EDT 1991
+v009: examine /Fri Jun 21 07:38:29 EDT 1991
+v010: canned .dir stuff, functions after compile /Fri Jun 21 08:21:11 EDT 1991
+v011: new interp /Fri Jun 21 13:57:14 EDT 1991
+v012: rmcon for sphere works better /Fri Jun 21 22:59:09 EDT 1991
+v013: remove expanded constraint. speedup. /Sat Jun 22 09:32:44 EDT 1991
+v014: constraint domination /Sat Jun 22 10:42:01 EDT 1991
+v015: checkpoint. minor format changes /Sat Jun 22 19:43:22 EDT 1991
+v016: watch command /Sat Jun 22 21:49:53 EDT 1991
+v017: CHECKOPT, VOID, nits /Sun Jun 23 07:33:17 EDT 1991
+v018: A(0)= -num in random.h, fakewait ordering check /Sun Jun 23 08:54:16 EDT 1991
+v019: cleanups, cc command, gcc and lcc compat. /Sun Jun 23 13:34:23 EDT 1991
+v020: ! prompt, bpwilde =- fix /Sun Jun 23 14:06:05 EDT 1991
+v021: manually fixed procon +j; -> +c[j]; bug/Tue Jun 25 09:32:12 EDT 1991
+v022: primed variables. big changes /Tue Jun 25 19:52:28 EDT 1991
+v023: step count in watch design fixed /Tue Jun 25 20:57:39 EDT 1991
+v024: discrete typo bug /Thu Jun 27 09:23:43 EDT 1991
+v025: #values and -1,1 default in discrete /Thu Jun 27 18:30:47 EDT 1991
+v025: last done correctly. sharpval=0 /Fri Jun 28 08:38:24 EDT 1991
+v026: model may be singular, checking warning /Fri Jun 28 08:54:48 EDT 1991
+v027: aborted try at discrete-as-continuous /Tue Jul 2 19:14:30 EDT 1991
+v028: restore before discrete-as-continuous. keep bug fixes /Tue Jul 2 19:55:16 EDT 1991
+v029: ucompile. functions for best&run files /Wed Jul 3 08:28:46 EDT 1991
+v030: discrete.h in interp.h /Wed Jul 3 15:14:02 EDT 1991
+v031: -program in vtrace r rc v vc /Thu Jul 4 18:55:07 EDT 1991
+v032: xcd1 xcd2 xcd3 vcd[n] /Thu Jul 4 22:12:47 EDT 1991
+v033: undefined makerandom. add rj /Thu Jul 4 23:06:31 EDT 1991
+v034: cleanup() /Fri Jul 5 07:45:42 EDT 1991
+v035: cn2. look for nearest discr. to correction /Fri Jul 5 11:54:23 EDT 1991
+v036: added cn3. greedy 5 nearest to adj. constraint /Fri Jul 5 12:29:57 EDT 1991
+v037: fix cn3, incr to 10 best /Fri Jul 5 14:04:06 EDT 1991
+v038: automatic vtrace program; useused in cn[23] /Fri Jul 5 21:22:44 EDT 1991
+v039: kill design works through vtrace program /Fri Jul 5 21:54:01 EDT 1991
+v040: make examine design work /Fri Jul 5 22:31:34 EDT 1991
+v041: lib and check /Sat Jul 6 14:18:49 EDT 1991
+v042: search libs /Sat Jul 6 18:34:35 EDT 1991
+v043: write program.log /Sat Jul 6 22:42:44 EDT 1991
+v044: old aaaa stuff /Sat Jul 6 23:26:03 EDT 1991
+v045: lib.a stuff, automatic best upgrade /Sun Jul 7 10:51:31 EDT 1991
+v046: archive optional on iv check /Sun Jul 7 13:35:07 EDT 1991
+v047: typos in gv.c /Sun Jul 7 13:44:23 EDT 1991
+v048: my own popen/pclose to fix v10 bug /Sun Jul 7 15:58:47 EDT 1991
+v049: system->popen,limit prec. to TINY,newcc,sort var,list aaaa /Sun Jul 7 21:37:41 EDT 1991
+v050: list all lib.a lib.a(member), wrongpoints /Mon Jul 8 07:44:02 EDT 1991
+v051: massive change to STDERR. otherwise same as before /Mon Jul 8 08:00:22 EDT 1991
+v052: cleanup prompt, redirection blanks /Mon Jul 8 09:19:07 EDT 1991
+v053: fix putchars,putcs, wait grep /Mon Jul 8 09:39:22 EDT 1991
+v054: check programs current for iv check interp /Mon Jul 8 11:15:46 EDT 1991
+v055: polished up search paths. think it works. /Mon Jul 8 14:16:43 EDT 1991
+v056: interp inprog fix, breakout()/assign() fix /Mon Jul 8 15:28:37 EDT 1991
+v057: really fixed assign() /Mon Jul 8 15:45:29 EDT 1991
+v058: twiddles in okdesign(). not totally fixed /Mon Jul 8 16:30:51 EDT 1991
+v059: design still running really fixed /Mon Jul 8 19:05:14 EDT 1991
+v060: tag, misc declaration. fixed bug in getprogtag /Mon Jul 8 22:29:37 EDT 1991
+v061: print & after moments, design. avoid sync diag. /Tue Jul 9 08:25:50 EDT 1991
+v062: STDOUT for STDERR /Tue Jul 9 10:04:36 EDT 1991
+v063: list diff /Tue Jul 9 16:40:47 EDT 1991
+v064: buffer stderr in wilde uwilde /Tue Jul 9 18:07:28 EDT 1991
+v065: wait zero-pointer typo /Tue Jul 9 18:36:20 EDT 1991
+v066: get lib.a bug in arch call; cr on -echo /Tue Jul 9 22:13:54 EDT 1991
+v067: fflush in passign() /Tue Jul 9 22:39:13 EDT 1991
+v068: fix sync bug /Wed Jul 10 00:44:19 EDT 1991
+v069: steps in design, fix design extra freet() bug /Wed Jul 10 08:20:44 EDT 1991
+v070: cd in pipes, null prompt /Wed Jul 10 13:57:25 EDT 1991
+v071: block rmconx for speed; fix typo in halfpcon if(j>=hp)k++ /Thu Jul 11 00:00:49 EDT 1991
+v072: interp options fieldmin precision use start /Thu Jul 11 08:17:53 EDT 1991
+v073: newccf typo, diff->dif, misc. fixes /Thu Jul 11 20:46:21 EDT 1991
+v074: examine design automatically /Thu Jul 11 23:08:39 EDT 1991
+v075: 20 sec. no prompt. list solution /Fri Jul 12 19:35:35 EDT 1991
+v076: wrongpoints accepts ../filename /Sat Jul 13 14:50:36 EDT 1991
+v077: fix discrete with continuous image in define.h, dif typo /Sun Jul 14 10:28:15 EDT 1991
+v078: cleanup all /Sun Jul 14 11:20:31 EDT 1991
+v079: shorter line for design start /Sun Jul 14 12:06:38 EDT 1991
+v080: uses /filenames correctly i think /Sun Jul 14 13:23:48 EDT 1991
+v081: trace /Sun Jul 14 15:34:47 EDT 1991
+v082: trace=t, random[djc] quit, flush h= output /Sun Jul 14 16:55:15 EDT 1991
+v083: examine requires no design /Sun Jul 14 17:08:42 EDT 1991
+v084: reorder discretes by #values. print ot=-1 in gv /Sun Jul 14 22:43:15 EDT 1991
+v085: gv.c does not include moments.h. dependency deleted /Sun Jul 14 23:05:19 EDT 1991
+v086: fflush in gv for xcd3 etc /Mon Jul 15 00:14:44 EDT 1991
+v087: gv change 63 to 4095 /Mon Jul 15 11:31:16 EDT 1991
+v088: fix malloc(0) in bp*wilde, craybug in *newst()=u; /Mon Jul 15 20:42:50 EDT 1991
+v089: randomj tries unif to dislodge singular. calls randomd else. /Mon Jul 15 21:25:42 EDT 1991
+v090: NEGTOL=-1e-12 on CRAY. avoid ADDED POSITIVEs /Mon Jul 15 22:22:04 EDT 1991
+v091: missed cray version of gv.c for some reason /Mon Jul 15 23:06:29 EDT 1991
+v092: -delay on main to insert delay in polls manually /Tue Jul 16 09:30:02 EDT 1991
+v093: supply strdup() with moments.c /Tue Jul 16 19:20:24 EDT 1991
+v094: jmax in moments, set to zero /Tue Jul 16 21:14:21 EDT 1991
+v095: ansify signal() for cray scc wants (void(*)()) /Wed Jul 17 16:35:20 EDT 1991
+v096: please type 'cd something' ... /Thu Aug 1 19:05:39 EDT 1991
+v097: check x<y<z. fix lib.a update for garbaged files in lib. /Mon Aug 5 14:21:42 EDT 1991
+v098: check undef.h files don't exist in base directory /Mon Aug 5 20:32:40 EDT 1991
+v099: Warning: model is not translation invariant. /Wed Aug 7 08:14:27 EDT 1991
+v100: singular model reduced to 5000 checks /Wed Aug 7 08:45:39 EDT 1991
+v101: refrain from adding constant to variables automatically /Wed Aug 7 09:34:15 EDT 1991
+v102: change order of daemoneof() and terminate() /Mon Aug 19 19:38:31 EDT 1991
+v103: Mmain. +fix arg mismatches diff() _exit() dumppr() /Tue Aug 20 10:49:47 EDT 1991
+v104: cleaned up moments.c, removed 4th moments /Tue Aug 20 22:03:20 EDT 1991
+v105: solve() accepts more ill conditioned systems /Thu Aug 22 19:00:14 EDT 1991
+v106: change 1e-20 to 1e-17. conscience. /Thu Aug 22 19:16:06 EDT 1991
+v107: quit in < file quits /Sun Aug 25 22:57:55 EDT 1991
+v108: unary plus added /Mon Aug 26 22:45:09 EDT 1991
+v109: check that v.*.best and lib.a() have right number of points in getvvv() /Tue Sep 3 07:44:08 EDT 1991
+v110: interp.h didn't compile if a symbolic constant used with discrete variable /Sat Nov 2 13:35:49 EST 1991
+v111: move big arrays off the stack in main in interp for small compilers /Wed Nov 6 18:39:46 EST 1991
+v112: make compiler command keep all arguments, in particular lcc -w /Thu Nov 7 18:37:27 EST 1991
+v113: extra blank in compiler omitted /Sat Nov 9 10:49:18 EST 1991
+v114: minimum 7 columns in output file sted 6. looser check for constraints in check() /Thu Nov 21 17:41:49 EST 1991
+v115: normalize max constraint mul of A() to 1.0, tighten constraint check() to 1e-5 /Thu Nov 21 18:16:37 EST 1991
+v116: install version command /Thu Nov 21 19:06:54 EST 1991
+v117: reverse interp (int)x==x for alliant C bug, correct #args to list in comment() /Fri Nov 22 19:55:06 EST 1991
+v118: check runs<model, print design done for n=0 /Sat Nov 23 12:58:54 EST 1991
+v119: sun3 bug. do a dummy cat gv.c to prevent early finish of ar t in arch(). diagnose load error due to system clock error /Sat Nov 23 22:21:38 EST 1991
+v120: set idle delay to 0 when job terminates. makes batch jobs faster i hope /Sun Nov 24 18:38:32 EST 1991
+v121: odd moments, symmetry in moments. moments sym=1000 n=4000 time=600. set sym=0 to avoid. big changes /Tue Nov 26 09:39:38 EST 1991
+v122: minor. omissions from reassigning compiler output. put pid in srand in moments.c /Wed Nov 27 18:16:07 EST 1991
+v123: dcheck, like check. dcheck= (1/det X'X)^(1/#functions) /Thu Nov 28 07:39:52 EST 1991
+v124: det() -> logdet() /Thu Nov 28 18:33:15 EST 1991
+v125: silent odd zero/interchangeable vars. check for duplicate constraints. reword diagnostic. /Fri Nov 29 08:07:36 EST 1991
+v126: fix logdet(). could take log of neg number. /Sat Nov 30 07:54:18 EST 1991
+v127: type=D optimization and record-keeping /Sat Nov 30 15:08:54 EST 1991
+v128: fixed to getprog() on reversion back to type=i /Sat Nov 30 18:05:38 EST 1991
+v129: fix trace output v running under d and vice versa. quiet program unchanged with respect to /Sat Nov 30 18:55:24 EST 1991
+v130: trace and status fixed to report d and iv on running aliens correctly /Sat Nov 30 21:59:02 EST 1991
+v131: accept design program=_^10. _=previous program /Sun Dec 1 08:54:44 EST 1991
+v132: fixed bug in v131 dumped core! /Sun Dec 1 09:50:23 EST 1991
+v133: make acceptable to ansi c compiler /Sun Dec 1 10:26:43 EST 1991
+v134: change in bpvvv bpuvvv to accommodate cray cc /Sun Dec 1 17:44:07 EST 1991
+v135: fix check ../codelib.a|grep -v BAD, broken by fix to vtrace output file /Sun Dec 1 19:13:16 EST 1991
+v136: moments.c put in dummy declarations to quiet scc on cray /Sun Dec 1 20:34:12 EST 1991
+v137: use box-mueller for spheres>=6d /Mon Dec 2 12:07:59 EST 1991
+v138: 1/32768 chance that discrete picks up off end of array fixed. odd not noticed before! /Mon Dec 2 14:55:05 EST 1991
+v139: fix bug dumps core if variables < model size /Tue Dec 3 12:52:42 EST 1991
+v140: random number gen. for range respects constraints where possible. another fix to swap() bug /Tue Dec 3 18:36:04 EST 1991
+v141: repair design program=lib, overlooked addition of D or IV option to check() call in gv.c /Thu Dec 5 08:22:09 EST 1991
+v142: new codelib.a, spheres oriented by moments /Fri Dec 6 11:42:12 EST 1991
+v143: put vtrace start argument last. ignored type steps and time otherwise /Fri Dec 6 13:15:15 EST 1991
+v144: speedup smul() in cyclemoments(), was MOM^3 now MOM /Sat Dec 7 19:11:39 EST 1991
+v145: do program=rj without nesting. repair broken rj /Sun Dec 8 13:16:27 EST 1991
+v146: moments n=0 gives identity matrix (unless averaged with previous, which gives the previous) /Sun Dec 8 19:07:59 EST 1991
+v147: A-optimal /Mon Dec 9 14:05:23 EST 1991
+v148: average moments 0 samples with previous 0 samples correctly; remove a.* on cleanup; E.*.*.* njas files to codelib.a /Tue Dec 10 17:47:36 EST 1991
+v149: comment command /Thu Dec 19 11:16:16 EST 1991
+v150: bug if primed variables, vars not centered on zero, and equality constraint, fixed /Mon Dec 23 23:41:54 EST 1991
+v151: incorrect check on use variables when primed variables present. affects only compiler diagnostic. /Tue Dec 24 09:34:31 EST 1991
+v152: make xcd2 and xcd3 nondeterministic (ordering of rows and columns is random each time) /Tue Dec 24 18:26:00 EST 1991
+v153: exact moments /Tue Dec 31 20:04:07 EST 1991
+v154: better choice for BAD marker in moments matrix /Wed Jan 1 09:18:47 EST 1992
+v155: moments done exact matrix, better logic on averaging with previous, BAD on -skipxmom altered to -1 /Wed Jan 1 10:52:47 EST 1992
+v156: another sun bug, in cleanup all, inserted delay /Thu Jan 2 12:47:44 EST 1992
+v157: accept vvv -i as well as vvv -v; include genlib.sh /Sat Jan 4 09:48:54 EST 1992
+v158: -skipdet -skipsym on gosset line /Sat Jan 4 13:27:13 EST 1992
+v159: expand file and archive names eg: interp ../codelib.a(s.3.15.*) /Sun Jan 5 12:54:41 EST 1992
+v160: let vtrace output precision increase as tiny decreases. previous limit was 12 digits /Sun Jan 5 23:02:30 EST 1992
+v161: trace produces iv=0 on wrong size library items /Mon Jan 6 09:14:02 EST 1992
+v162: separate directories for gosset, src, and codelib.a /Mon Jan 6 19:56:48 EST 1992
+v163: displaced directories, will get 'gv.c not found' on suns for cleanup all and check lib.a. fixed. not harmful but might hang the program /Wed Jan 8 18:10:49 EST 1992
+v164: unwait command; nsteps applies only to individual 'v' steps not to the total design program /Thu Jan 16 12:22:10 EST 1992
+v165: design's reports of iv improved accuracy beyond /Sun Jan 26 18:40:22 EST 1992
+v166: interp invert=1 file (writes internal vars from interp output file), genlib.sh for Dt.* /Thu Jan 30 19:21:45 EST 1992
+v167: precision=7 default in interp invert=1; omit constraint (=) sanity check, which is hard to do right /Fri Jan 31 11:50:04 EST 1992
+v168: default program is reasonable if a start=file is supplied, no random start components in design /Sun Feb 9 18:34:31 EST 1992
+v169: make dummy wait-job sleep occasionally. bug in cray timing when idle? can't tell /Mon Mar 2 08:27:37 EST 1992
+v170: move idle() into fakewait(), dispense with -delay; all /Mon Mar 2 19:12:57 EST 1992
+v170: move idle() sleep into child process of fakewait(); no longer necessary to test order of job completion. ought to be a bit snappier /Mon Mar 2 19:22:50 EST 1992
+v171: moments done doesn't say exact matrix if moments encounters error (previous moments was exact caused comment) /Sun Mar 15 09:13:22 EST 1992
+v172: fix botch() in procon, primed variables /Tue Apr 21 18:50:41 EDT 1992
+v173: eliminate only unprimed variables in procon() /Wed Apr 22 07:02:28 EDT 1992
+v174: make it go a bit farther for dimension 0 owing to equality constraints /Wed Apr 22 08:37:39 EDT 1992
+v175: samplecv /Thu Jun 11 20:09:49 EDT 1992
+v176: move math.h up before samplecv include in case user wants to use math functions! /Thu Jun 11 20:32:59 EDT 1992
+v177: substitute misc values in samplecv programs /Fri Jun 12 08:30:39 EDT 1992
+v178: check that samplecv compiles when compiling /Tue Jun 16 20:00:26 EDT 1992
+v179: include samplecvtest.c /Tue Jun 16 20:06:54 EDT 1992
+v180: use compiler option to compile test of samplecv /Tue Jun 16 21:03:24 EDT 1992
+v181: use standard cc() compile routine, includes GOSSETSRC /Tue Jun 16 21:15:14 EDT 1992
+v182: tolerance on samplecv asymmetry 1e-10 sted 0 /Tue Jun 16 22:44:12 EDT 1992
+v183: cflags: cflags -g, or cflags none, or cflags -O, etc /Sat Jun 20 08:03:14 EDT 1992
+v184: type=p /Fri Jun 26 21:49:53 EDT 1992
+v185: change ph3(unif()) to ph10(unif()) default in p /Sat Jun 27 09:38:04 EDT 1992
+v186: floating point steps (limit), so that it can be increased slowly /Sat Jun 27 19:30:09 EDT 1992
+v187: fix ph0w0 so get true zero not flag missing, fix derivative in ph, calc pot well only first time /Sun Jun 28 09:35:35 EDT 1992
+v188: add movie to design type=p /Sun Jun 28 16:39:26 EDT 1992
+v189: time scale fix; better parameters for various dim and runs; movie= /Wed Jul 1 08:10:27 EDT 1992
+v190: scaling in pack /Thu Jul 2 13:28:38 EDT 1992
+v191: type=b,e,j for smallest RMS a,d,v with one run omitted /Sun Aug 2 13:32:29 EDT 1992
+v192: increment n in samplecv(i,j,n) calls /Sun Aug 2 13:54:43 EDT 1992
+v193: cleanup omit=0 as general good practice /Sun Aug 2 15:02:35 EDT 1992
+v194: initialize save structures to zero with zs /Sun Aug 2 15:15:24 EDT 1992
+v195: filename expansion enabled in bv ev jv & *check /Sun Aug 2 16:09:07 EDT 1992
+v196: higher and higher powers for b e and j /Mon Aug 3 00:24:28 EDT 1992
+v197: more iterations (25 max) /Mon Aug 3 00:57:09 EDT 1992
+v198: initialize rest of save[] array to zero /Mon Aug 3 10:41:20 EDT 1992
+v199: put PID in vtrace.? output header; and ignore this in check /Mon Aug 3 20:58:58 EDT 1992
+v200: support program=r*j2,32 to limit powers to 2 4 8 16 32; print -1 for singular in ot= fields, sted. -1e30 /Tue Aug 4 08:15:28 EDT 1992
+v201: singular->-1 done right (for packing) /Tue Aug 4 08:45:13 EDT 1992
+v202: make 'j' continue past first iteration if it's no better than start /Wed Aug 5 07:28:37 EDT 1992
+v203: cmatrix and samplecv, first cut together /Wed Aug 5 15:17:15 EDT 1992
+v204: editing botch in bpvvv.c /Wed Aug 5 18:40:04 EDT 1992
+v205: eliminated variable x=1-y-z adds only y and z to a model term, not 1. if no linear terms, then adds 1. /Fri Aug 7 20:34:34 EDT 1992
+v206: make constraint 0=x have x drag in nothing into model /Fri Aug 7 21:28:33 EDT 1992
+v207: README notice /Thu Aug 20 11:27:27 EDT 1992
+v208: does equal-coefficient constraints forming a corner simplex by sorting unifs instead of directly, in any corner. in particular mixtures a+b+c+d+e=1. /Tue Aug 25 13:29:51 EDT 1992
+v209: add preliminary manual /Tue Aug 25 15:38:02 EDT 1992
+v210: new README /Tue Aug 25 19:08:11 EDT 1992
+v211: new manual, new readme /Wed Aug 26 22:12:00 EDT 1992
+v212: CONSTRAINTS: change order of cube regrad and constraint regrad. works much better i hope /Fri Aug 28 12:39:06 EDT 1992
+v213: do extra REGRAD in bpwilde bpuwilde, before and after box regrad (instead of only after or only before). changes previous change to a repeat instead of a move. had trouble converging in high dim. lin mixture. /Sun Aug 30 09:50:43 EDT 1992
+v214: mixture random start interferes with use lines, gets compilation error! fixed /Wed Sep 2 08:42:47 EDT 1992
+v215: CHANGE old e-optimal to c-optimal; NEW: E-optimal, and F-optimal = child E-optimal with worst run dropped. manual updated. /Tue Sep 8 22:40:03 EDT 1992
+v216: add cv fv ccheck fcheck to *-expand list /Wed Sep 9 08:05:39 EDT 1992
+v217: b,c,e,j types start at randomized power, not 20. usually 20 but can lie between 5 and 2500. gives better variety in attempts. /Wed Sep 9 21:02:24 EDT 1992
+v218: skipconstr, skiplinear options for large problems, compile time reduced. (large linear forms and constraints) /Tue Sep 15 23:22:52 EDT 1992
+v219: default design steps=1000 for types with convergence loops: b, c, e, f, and j. that's 1000 per iteration, probably still too generous. /Sat Sep 19 21:41:53 EDT 1992
+v220: alias icheck=check /Sun Sep 20 12:50:01 EDT 1992
+v221: add icheck to expand[] so icheck lib.a(*.2.6.*) works /Fri Sep 25 08:43:15 EDT 1992
+v222: macros.troff, new manual, new README /Tue Sep 29 14:31:04 EDT 1992
+v223: new genlib.sh, add libchange.sh; new codelib.a, first cut from rice: linear mixtures, sphere, cube main additions. /Sun Oct 4 14:08:39 EDT 1992
+v224: new manual with section headers on pages /Wed Oct 7 18:55:04 EDT 1992
+v225: new codelib.a, expand Dc Dt coverage 1-4d /Fri Oct 9 19:38:21 EDT 1992
+v226: new codelib.a, new manual /Fri Nov 13 17:05:18 EST 1992
+v227: save misc before functions in model change /Mon Jan 4 14:53:55 EST 1993
+v228: model functions x() 1(x) sin(x,y), code lines /Tue Jan 5 07:49:35 EST 1993
+v229: change strcmp to STRCMP in discrete.c, dumped core on redefinition of discrete /Tue Jan 5 08:40:13 EST 1993
+v230: eliminate unnecessary numerical derivatives in nonfunction model terms /Tue Jan 5 18:29:00 EST 1993
+v231: make quit.c update quittime when it's made to sleep /Tue Jan 5 19:11:48 EST 1993
+v232: fix eliminated variables from constraint being in model as functions /Tue Jan 5 20:18:17 EST 1993
+v233: infinite loop on undefined variable in model function fixed /Wed Jan 6 11:04:16 EST 1993
+v234: (x-.3)^2 calculated without parens fixed; fix bpvvv allocation bug for 1 model function /Wed Jan 6 18:26:25 EST 1993
+v235: make function expression buffers dynamic size, fix unary plus typo that lost part of expression /Wed Jan 6 21:27:26 EST 1993
+v236: bigger dynamic buffer margin /Wed Jan 6 21:45:41 EST 1993
+v237: x^0 computed without log in function /Thu Jan 7 13:12:58 EST 1993
+v238: fix bad c generated for functions that are simplified eg model 1(((a+b)*1)*c) /Thu Jan 7 18:46:58 EST 1993
+v239: resend /Thu Jan 7 20:07:52 EST 1993
+v240: parens ccode for sin(1); make all constants double, eg. sin(1.) /Sat Jan 23 09:52:50 EST 1993
+v241: fix error exit on no variables defined and variable used in model function /Fri Feb 26 10:46:49 EST 1993
+v242: substitute files edited for '=*' to '= *' etc in gosset distribution /Sat Mar 20 10:02:16 EST 1993
+v243: change only Mcdefines.c Mcfunction.c Mcgeneral.c Mcompile.c Mconstr.c Mdiscrete.c Mheader.h Mlinear.c Mmain.c Mmaindef.h Mmonitor.c Mparse.c Mprocon.c Mprograndom.c Mprogregrad.c Mprogrenorm.c Mrmcon.c Mset.c Msymtab.c Muse.c bpuvvv.c bpuwilde.c bpvtrace.c bpvvv.c bpvvvmain.c bpwilde.c cdefines.c cfunction.c cgeneral.c compile.c constr.c discrete.c exactmom.c gv.c ident.c interp.c linear.c main.c moments.c monitor.c optlinsphere.c parse.c popen.c procon.c prograndom.c progregrad.c progrenorm.c quit.c random.c rmcon.c samplecvtest.c set.c solve.c stripdef.c symtab.c undef.h use.c version.h xmixmom.c xmixmomlin.c files for =* to '= *' /Sat Mar 20 10:17:09 EST 1993
+v244: cleanup tmp[0-9]*; new codelib with ic.*, better c.* /Mon Mar 29 20:17:24 EST 1993
+v245: postscript manual.ps replaces troff manual; README; omit troff.macros /Thu May 13 18:44:06 EDT 1993
+v246: print half_of in front of equality constraints that /Sat Jul 10 22:09:17 EDT 1993
+v247: cfree->Cfree in cfunction.c /Thu Sep 16 07:33:22 EDT 1993
+v248: remake Mcdefines.c Mcfunction.c Mcgeneral.c Mcompile.c Mconstr.c Mdiscrete.c Mlinear.c Mmain.c Mmonitor.c Mparse.c Mprocon.c Mprograndom.c Mprogregrad.c Mprogrenorm.c Mrmcon.c Mset.c Msymtab.c Muse.c /Thu Sep 16 07:37:04 EDT 1993
+v249: missing char* in decl of ccatvcv() nonpolynomial model /Tue Oct 5 15:33:35 EDT 1993
+v250: = constraints have wrong names on them sometimes (no effect of performance, just printed constraint tags) /Tue Oct 26 20:04:45 EDT 1993
+v251: simplex sort on urandom simplex discretes; xcd2 and xcd3 changed to spot discrete 0 1 + range 0 1 simplex, and choose a simplex corner /Thu Nov 4 21:32:59 EST 1993
+v252: fix to gv.c chooseone() criterion /Thu Nov 4 22:15:06 EST 1993
+v253: speedup in xcd3 change, so simplex is only done once /Thu Nov 4 22:46:14 EST 1993
+v254: simplex in xcd[23] only when ndiscrete values=2 /Thu Nov 4 23:18:30 EST 1993
+v255: last final absolutely certain fix of gv.c /Thu Nov 4 23:57:03 EST 1993
+v256: "eigen" command, to find smallest eigenvalue of moments matrix /Fri Nov 5 19:10:17 EST 1993
+v257: take out declaration of realloc(); like malloc, depend on p=(char*)malloc() working. /Fri Nov 5 19:19:17 EST 1993
+v258: declare malloc and realloc in ,/math.h /Sat Nov 6 08:40:20 EST 1993
+v259: check negative eigenvalues automatically in moments; warn on iv and jv /Tue Nov 9 10:09:35 EST 1993
+v260: recorrect labels printed on constraints (v249-250 was incorrect) /Thu Nov 11 19:30:35 EST 1993
+v261: remove debug statement /Thu Nov 11 19:39:18 EST 1993
+v262: fix constraint labels /Tue May 31 09:51:55 EDT 1994
+v263: change 'return;' to 'return Void;' to calm ansi C /Fri Aug 26 07:43:32 EDT 1994
+v264: help (or ?) command calls help.sh in GOSSETSRC directory /Thu Dec 1 10:54:08 EST 1994
+v265: space before redirected output if any /Thu Dec 1 11:00:01 EST 1994
+v266: discrete 10 20 #values 11 for equally spaced over a range /Sun Dec 4 13:06:18 EST 1994
+v267: add help.sh help.file /Tue Dec 6 14:04:41 EST 1994
+v268: new help files /Tue Dec 6 17:20:19 EST 1994
+v269: help addenda /Tue Dec 6 18:07:34 EST 1994
+v270: accommodate cpp's that insert whitespace in constructed += operator /Thu Dec 29 17:30:21 EST 1994
+v271: accomodate compilers that substitute macros inside quoted string /Mon Jul 10 14:53:13 EDT 1995
+v272: more nonsubstituting in string constants /Mon Jul 10 20:29:26 EDT 1995
+v273: abort(1)->abort() /Sat Sep 16 07:23:28 EDT 1995
+v274: type=a changed to use unscaled coodinates. same result only over -1,1 /Sun Apr 20 23:33:00 EDT 1997
+v275: make sph%d local in procon.c for type=a loader error /Mon Apr 21 00:10:07 EDT 1997
+v276: replaced README by index.html /Tue May 6 14:12:31 EDT 2003
+v277: added line #include <unistd.h> to Mheader.h to make Gosset work with Mac OS X /Tue May 6 16:31:14 EDT 2003
+v278: undoing previous change /Tue May 6 16:42:30 EDT 2003
+v279: restored old version of moments.c /Tue May 6 22:14:24 EDT 2003
+v280: second attempt to fix problem with Mheader.h /Tue May 6 22:21:59 EDT 2003
+v281: fixed the FILE *outfd=stdout; bug in Mmain.c /Tue May 6 22:43:08 EDT 2003
+v282: second attempt to fix that bug /Tue May 6 23:02:26 EDT 2003
+v283: adding codelib.a and classic.a to cpio file /Tue May 6 23:40:27 EDT 2003
+v284: added "changes" file to cpio file /Tue May 6 23:53:52 EDT 2003

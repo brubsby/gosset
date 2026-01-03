@@ -1,0 +1,523 @@
+!<arch>
+Dc.2            701483121   1089  1     100644  63        `
+10 range a1 a2
+20 model (1+a1+a2)^2
+30 comment optimize type=d
+
+Dc.3            701483122   1089  1     100644  69        `
+10 range a1 a2 a3
+20 model (1+a1+a2+a3)^2
+30 comment optimize type=d
+
+Dc.4            701483123   1089  1     100644  75        `
+10 range a1 a2 a3 a4
+20 model (1+a1+a2+a3+a4)^2
+30 comment optimize type=d
+
+Ds.3            701483123   1089  1     100644  70        `
+10 sphere a1 a2 a3
+20 model (1+a1+a2+a3)^2
+30 comment optimize type=d
+Ds.4            701483124   1089  1     100644  76        `
+10 sphere a1 a2 a3 a4
+20 model (1+a1+a2+a3+a4)^2
+30 comment optimize type=d
+Dt.3            701483125   1089  1     100644  79        `
+10 discrete -1 0 1 a1 a2 a3
+20 model (1+a1+a2+a3)^2
+30 comment optimize type=d
+
+E.2             701483126   1089  1     100644  62        `
+10 discrete a1 a2
+20 model 1+a1+a2
+30 comment optimize type=d
+E.3             701483127   1089  1     100644  68        `
+10 discrete a1 a2 a3
+20 model 1+a1+a2+a3
+30 comment optimize type=d
+E.4             701483127   1089  1     100644  74        `
+10 discrete a1 a2 a3 a4
+20 model 1+a1+a2+a3+a4
+30 comment optimize type=d
+E.5             701483128   1089  1     100644  80        `
+10 discrete a1 a2 a3 a4 a5
+20 model 1+a1+a2+a3+a4+a5
+30 comment optimize type=d
+E.6             701483129   1089  1     100644  86        `
+10 discrete a1 a2 a3 a4 a5 a6
+20 model 1+a1+a2+a3+a4+a5+a6
+30 comment optimize type=d
+E.7             701483129   1089  1     100644  92        `
+10 discrete a1 a2 a3 a4 a5 a6 a7
+20 model 1+a1+a2+a3+a4+a5+a6+a7
+30 comment optimize type=d
+E.8             701483130   1089  1     100644  98        `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8
+30 comment optimize type=d
+E.9             701483131   1089  1     100644  104       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9
+30 comment optimize type=d
+E.10            701483132   1089  1     100644  112       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10
+30 comment optimize type=d
+E.11            701483132   1089  1     100644  120       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11
+30 comment optimize type=d
+E.12            701483133   1089  1     100644  128       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12
+30 comment optimize type=d
+E.13            701483134   1089  1     100644  136       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13
+30 comment optimize type=d
+E.14            701483134   1089  1     100644  144       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14
+30 comment optimize type=d
+E.15            701483135   1089  1     100644  152       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15
+30 comment optimize type=d
+E.16            701483136   1089  1     100644  160       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16
+30 comment optimize type=d
+E.17            701483136   1089  1     100644  168       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17
+30 comment optimize type=d
+E.18            701483137   1089  1     100644  176       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18
+30 comment optimize type=d
+E.19            701483138   1089  1     100644  184       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18+a19
+30 comment optimize type=d
+E.20            701483138   1089  1     100644  192       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18+a19+a20
+30 comment optimize type=d
+E.23            701483139   1089  1     100644  216       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18+a19+a20+a21+a22+a23
+30 comment optimize type=d
+E.27            701483140   1089  1     100644  248       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18+a19+a20+a21+a22+a23+a24+a25+a26+a27
+30 comment optimize type=d
+E.31            701483141   1089  1     100644  280       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18+a19+a20+a21+a22+a23+a24+a25+a26+a27+a28+a29+a30+a31
+30 comment optimize type=d
+Lc.1            701483141   1089  1     100644  53        `
+10 range a1
+20 model 1+a1
+30 comment optimize type=i
+
+Lc.2            701483142   1089  1     100644  59        `
+10 range a1 a2
+20 model 1+a1+a2
+30 comment optimize type=i
+
+Lc.3            701483143   1089  1     100644  65        `
+10 range a1 a2 a3
+20 model 1+a1+a2+a3
+30 comment optimize type=i
+
+Lc.4            701483144   1089  1     100644  71        `
+10 range a1 a2 a3 a4
+20 model 1+a1+a2+a3+a4
+30 comment optimize type=i
+
+Lc.5            701483145   1089  1     100644  77        `
+10 range a1 a2 a3 a4 a5
+20 model 1+a1+a2+a3+a4+a5
+30 comment optimize type=i
+
+Lc.6            701483146   1089  1     100644  83        `
+10 range a1 a2 a3 a4 a5 a6
+20 model 1+a1+a2+a3+a4+a5+a6
+30 comment optimize type=i
+
+Lc.7            701483146   1089  1     100644  89        `
+10 range a1 a2 a3 a4 a5 a6 a7
+20 model 1+a1+a2+a3+a4+a5+a6+a7
+30 comment optimize type=i
+
+Lc.8            701483147   1089  1     100644  95        `
+10 range a1 a2 a3 a4 a5 a6 a7 a8
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8
+30 comment optimize type=i
+
+Lc.9            701483148   1089  1     100644  101       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9
+30 comment optimize type=i
+
+Lc.10           701483148   1089  1     100644  109       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10
+30 comment optimize type=i
+
+Lc.11           701483149   1089  1     100644  117       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11
+30 comment optimize type=i
+
+Lc.12           701483150   1089  1     100644  125       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12
+30 comment optimize type=i
+
+Lc.13           701483150   1089  1     100644  133       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13
+30 comment optimize type=i
+
+Lc.14           701483151   1089  1     100644  141       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14
+30 comment optimize type=i
+
+Lc.15           701483152   1089  1     100644  149       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15
+30 comment optimize type=i
+
+Lc.16           701483152   1089  1     100644  157       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16
+30 comment optimize type=i
+
+Lc.17           701483153   1089  1     100644  165       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17
+30 comment optimize type=i
+
+Lc.18           701483154   1089  1     100644  173       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18
+30 comment optimize type=i
+
+Lc.19           701483154   1089  1     100644  181       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18+a19
+30 comment optimize type=i
+
+Lc.20           701483155   1089  1     100644  189       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20
+20 model 1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18+a19+a20
+30 comment optimize type=i
+
+OA.4            701483155   1089  1     100644  52        `
+OA.4=orthogonal array, no gosset equivalent program
+OA.5            701483156   1089  1     100644  52        `
+OA.5=orthogonal array, no gosset equivalent program
+OA.6            701483156   1089  1     100644  52        `
+OA.6=orthogonal array, no gosset equivalent program
+OA.7            701483157   1089  1     100644  52        `
+OA.7=orthogonal array, no gosset equivalent program
+OA.8            701483157   1089  1     100644  52        `
+OA.8=orthogonal array, no gosset equivalent program
+OA.9            701483158   1089  1     100644  52        `
+OA.9=orthogonal array, no gosset equivalent program
+OA.10           701483158   1089  1     100644  53        `
+OA.10=orthogonal array, no gosset equivalent program
+
+OA.12           701483159   1089  1     100644  53        `
+OA.12=orthogonal array, no gosset equivalent program
+
+OA.14           701483159   1089  1     100644  53        `
+OA.14=orthogonal array, no gosset equivalent program
+
+OA.17           701483160   1089  1     100644  53        `
+OA.17=orthogonal array, no gosset equivalent program
+
+c.1             701483161   1089  1     100644  57        `
+10 range a1
+20 model (1+a1)^2
+30 comment optimize type=i
+
+c.2             701483161   1089  1     100644  63        `
+10 range a1 a2
+20 model (1+a1+a2)^2
+30 comment optimize type=i
+
+c.3             701483162   1089  1     100644  69        `
+10 range a1 a2 a3
+20 model (1+a1+a2+a3)^2
+30 comment optimize type=i
+
+c.4             701483162   1089  1     100644  75        `
+10 range a1 a2 a3 a4
+20 model (1+a1+a2+a3+a4)^2
+30 comment optimize type=i
+
+c.5             701483163   1089  1     100644  81        `
+10 range a1 a2 a3 a4 a5
+20 model (1+a1+a2+a3+a4+a5)^2
+30 comment optimize type=i
+
+c.6             701483164   1089  1     100644  87        `
+10 range a1 a2 a3 a4 a5 a6
+20 model (1+a1+a2+a3+a4+a5+a6)^2
+30 comment optimize type=i
+
+c.7             701483164   1089  1     100644  93        `
+10 range a1 a2 a3 a4 a5 a6 a7
+20 model (1+a1+a2+a3+a4+a5+a6+a7)^2
+30 comment optimize type=i
+
+c.8             701483165   1089  1     100644  99        `
+10 range a1 a2 a3 a4 a5 a6 a7 a8
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8)^2
+30 comment optimize type=i
+
+c.9             701483166   1089  1     100644  105       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9)^2
+30 comment optimize type=i
+
+c.10            701483166   1089  1     100644  113       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10)^2
+30 comment optimize type=i
+
+c.11            701483167   1089  1     100644  121       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11)^2
+30 comment optimize type=i
+
+c.12            701483167   1089  1     100644  129       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12)^2
+30 comment optimize type=i
+
+c.13            701483168   1089  1     100644  137       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13)^2
+30 comment optimize type=i
+
+c.14            701483169   1089  1     100644  145       `
+10 range a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14)^2
+30 comment optimize type=i
+
+c3.1            701483169   1089  1     100644  57        `
+10 range a1
+20 model (1+a1)^3
+30 comment optimize type=i
+
+c3.2            701483170   1089  1     100644  63        `
+10 range a1 a2
+20 model (1+a1+a2)^3
+30 comment optimize type=i
+
+c3.3            701483171   1089  1     100644  69        `
+10 range a1 a2 a3
+20 model (1+a1+a2+a3)^3
+30 comment optimize type=i
+
+c3.4            701483171   1089  1     100644  75        `
+10 range a1 a2 a3 a4
+20 model (1+a1+a2+a3+a4)^3
+30 comment optimize type=i
+
+c3.5            701483172   1089  1     100644  81        `
+10 range a1 a2 a3 a4 a5
+20 model (1+a1+a2+a3+a4+a5)^3
+30 comment optimize type=i
+
+d.2             701483172   1089  1     100644  76        `
+10 discrete a1 a2
+20 model (1+a1+a2)^2-a1^2-a2^2
+30 comment optimize type=i
+d.3             701483173   1089  1     100644  87        `
+10 discrete a1 a2 a3
+20 model (1+a1+a2+a3)^2-a1^2-a2^2-a3^2
+30 comment optimize type=i
+
+d.4             701483174   1089  1     100644  98        `
+10 discrete a1 a2 a3 a4
+20 model (1+a1+a2+a3+a4)^2-a1^2-a2^2-a3^2-a4^2
+30 comment optimize type=i
+d.5             701483175   1089  1     100644  109       `
+10 discrete a1 a2 a3 a4 a5
+20 model (1+a1+a2+a3+a4+a5)^2-a1^2-a2^2-a3^2-a4^2-a5^2
+30 comment optimize type=i
+
+d.6             701483175   1089  1     100644  120       `
+10 discrete a1 a2 a3 a4 a5 a6
+20 model (1+a1+a2+a3+a4+a5+a6)^2-a1^2-a2^2-a3^2-a4^2-a5^2-a6^2
+30 comment optimize type=i
+d.7             701483176   1089  1     100644  131       `
+10 discrete a1 a2 a3 a4 a5 a6 a7
+20 model (1+a1+a2+a3+a4+a5+a6+a7)^2-a1^2-a2^2-a3^2-a4^2-a5^2-a6^2-a7^2
+30 comment optimize type=i
+
+d.8             701483176   1089  1     100644  142       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8)^2-a1^2-a2^2-a3^2-a4^2-a5^2-a6^2-a7^2-a8^2
+30 comment optimize type=i
+d.9             701483177   1089  1     100644  153       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9)^2-a1^2-a2^2-a3^2-a4^2-a5^2-a6^2-a7^2-a8^2-a9^2
+30 comment optimize type=i
+
+d.11            701483178   1089  1     100644  181       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11)^2-a1^2-a2^2-a3^2-a4^2-a5^2-a6^2-a7^2-a8^2-a9^2-a10^2-a11^2
+30 comment optimize type=i
+
+d.12            701483178   1089  1     100644  195       `
+10 discrete a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12)^2-a1^2-a2^2-a3^2-a4^2-a5^2-a6^2-a7^2-a8^2-a9^2-a10^2-a11^2-a12^2
+30 comment optimize type=i
+
+s.2             701483179   1089  1     100644  64        `
+10 sphere a1 a2
+20 model (1+a1+a2)^2
+30 comment optimize type=i
+s.3             701483180   1089  1     100644  70        `
+10 sphere a1 a2 a3
+20 model (1+a1+a2+a3)^2
+30 comment optimize type=i
+s.4             701483180   1089  1     100644  76        `
+10 sphere a1 a2 a3 a4
+20 model (1+a1+a2+a3+a4)^2
+30 comment optimize type=i
+s.5             701483181   1089  1     100644  82        `
+10 sphere a1 a2 a3 a4 a5
+20 model (1+a1+a2+a3+a4+a5)^2
+30 comment optimize type=i
+s.6             701483181   1089  1     100644  88        `
+10 sphere a1 a2 a3 a4 a5 a6
+20 model (1+a1+a2+a3+a4+a5+a6)^2
+30 comment optimize type=i
+s.7             701483182   1089  1     100644  94        `
+10 sphere a1 a2 a3 a4 a5 a6 a7
+20 model (1+a1+a2+a3+a4+a5+a6+a7)^2
+30 comment optimize type=i
+s.8             701483183   1089  1     100644  100       `
+10 sphere a1 a2 a3 a4 a5 a6 a7 a8
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8)^2
+30 comment optimize type=i
+s.9             701483183   1089  1     100644  106       `
+10 sphere a1 a2 a3 a4 a5 a6 a7 a8 a9
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9)^2
+30 comment optimize type=i
+s.10            701483184   1089  1     100644  114       `
+10 sphere a1 a2 a3 a4 a5 a6 a7 a8 a9 a10
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10)^2
+30 comment optimize type=i
+s.11            701483185   1089  1     100644  122       `
+10 sphere a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11)^2
+30 comment optimize type=i
+s.12            701483185   1089  1     100644  130       `
+10 sphere a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12)^2
+30 comment optimize type=i
+s.13            701483186   1089  1     100644  138       `
+10 sphere a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13)^2
+30 comment optimize type=i
+s.14            701483186   1089  1     100644  146       `
+10 sphere a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14
+20 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14)^2
+30 comment optimize type=i
+s3.2            701483187   1089  1     100644  64        `
+10 sphere a1 a2
+20 model (1+a1+a2)^3
+30 comment optimize type=i
+s3.3            701483188   1089  1     100644  70        `
+10 sphere a1 a2 a3
+20 model (1+a1+a2+a3)^3
+30 comment optimize type=i
+s3.4            701483188   1089  1     100644  76        `
+10 sphere a1 a2 a3 a4
+20 model (1+a1+a2+a3+a4)^3
+30 comment optimize type=i
+s3.5            701483189   1089  1     100644  82        `
+10 sphere a1 a2 a3 a4 a5
+20 model (1+a1+a2+a3+a4+a5)^3
+30 comment optimize type=i
+t.1             701483189   1089  1     100644  80        `
+10 discrete -1 0 1 a1
+20 range a1'
+30 model (1+a1)^2
+40 comment optimize type=i
+t.2             701483190   1089  1     100644  90        `
+10 discrete -1 0 1 a1 a2
+20 range a1' a2'
+30 model (1+a1+a2)^2
+40 comment optimize type=i
+t.3             701483191   1089  1     100644  100       `
+10 discrete -1 0 1 a1 a2 a3
+20 range a1' a2' a3'
+30 model (1+a1+a2+a3)^2
+40 comment optimize type=i
+t.4             701483191   1089  1     100644  110       `
+10 discrete -1 0 1 a1 a2 a3 a4
+20 range a1' a2' a3' a4'
+30 model (1+a1+a2+a3+a4)^2
+40 comment optimize type=i
+t.5             701483192   1089  1     100644  120       `
+10 discrete -1 0 1 a1 a2 a3 a4 a5
+20 range a1' a2' a3' a4' a5'
+30 model (1+a1+a2+a3+a4+a5)^2
+40 comment optimize type=i
+t.6             701483193   1089  1     100644  130       `
+10 discrete -1 0 1 a1 a2 a3 a4 a5 a6
+20 range a1' a2' a3' a4' a5' a6'
+30 model (1+a1+a2+a3+a4+a5+a6)^2
+40 comment optimize type=i
+t.7             701483193   1089  1     100644  140       `
+10 discrete -1 0 1 a1 a2 a3 a4 a5 a6 a7
+20 range a1' a2' a3' a4' a5' a6' a7'
+30 model (1+a1+a2+a3+a4+a5+a6+a7)^2
+40 comment optimize type=i
+t.8             701483194   1089  1     100644  150       `
+10 discrete -1 0 1 a1 a2 a3 a4 a5 a6 a7 a8
+20 range a1' a2' a3' a4' a5' a6' a7' a8'
+30 model (1+a1+a2+a3+a4+a5+a6+a7+a8)^2
+40 comment optimize type=i
+t.9             701483195   1089  1     100644  160       `
+10 discrete -1 0 1 a1 a2 a3 a4 a5 a6 a7 a8 a9
+20 range a1' a2' a3' a4' a5' a6' a7' a8' a9'
+30 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9)^2
+40 comment optimize type=i
+t.10            701483195   1089  1     100644  173       `
+10 discrete -1 0 1 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10
+20 range a1' a2' a3' a4' a5' a6' a7' a8' a9' a10'
+30 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10)^2
+40 comment optimize type=i
+
+t.11            701483196   1089  1     100644  186       `
+10 discrete -1 0 1 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11
+20 range a1' a2' a3' a4' a5' a6' a7' a8' a9' a10' a11'
+30 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11)^2
+40 comment optimize type=i
+t.12            701483196   1089  1     100644  199       `
+10 discrete -1 0 1 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12
+20 range a1' a2' a3' a4' a5' a6' a7' a8' a9' a10' a11' a12'
+30 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12)^2
+40 comment optimize type=i
+
+t.13            701483197   1089  1     100644  212       `
+10 discrete -1 0 1 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13
+20 range a1' a2' a3' a4' a5' a6' a7' a8' a9' a10' a11' a12' a13'
+30 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13)^2
+40 comment optimize type=i
+t.14            701483198   1089  1     100644  225       `
+10 discrete -1 0 1 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14
+20 range a1' a2' a3' a4' a5' a6' a7' a8' a9' a10' a11' a12' a13' a14'
+30 model (1+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14)^2
+40 comment optimize type=i
+

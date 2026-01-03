@@ -1,0 +1,2338 @@
+HEADER A-optimal
+
+An A-optimal design is one which minimizes the av-value of the
+design, defined to be (runs)^(-1)*trace (X'X)^(-1).  Although Gosset
+will search for A-optimal designs if desired, we generally
+recommend using I-optimal designs instead.
+For further information see Sect. 2, 4.4, 4.7, 12 of the manual.
+To specify this criterion say (for example)
+% design type=A runs=18 n=10
+See also: help B-optimal, help D-optimal, help I-optimal, etc., help type,
+help design, help av, help manual
+TAIL
+HEADER B-optimal
+
+A B-optimal design means "A-optimal, given that you may lose a run".
+More precisely it attempts to minimize the bv-value of the design,
+defined to be the maximum of the av-values of the design and all
+subdesigns formed by omitting one run.  For definition of av-value
+see help A-optimal.
+Example: % design type=B runs=21 n=10
+For further information see Sects. 4.8 and 12 of the manual.
+See also: help A-optimal, help types, help design, help manual
+TAIL
+HEADER C-optimal
+
+A C-optimal design means "D-optimal, given that you may lose a run".
+More precisely it attempts to minimize the cv-value of the design,
+defined to be the maximum of the dv-values of the design and all
+subdesigns formed by omitting one run.  For definition of dv-value
+see help D-optimal.
+Example: % design type=C runs=21 n=10
+For further information see Sects. 4.8 and 12 of the manual.
+See also: help D-optimal, help cv, help types, help design, help manual
+TAIL
+HEADER D-optimal
+
+A D-optimal design is one which minimizes the dv-value of the
+design, defined to be (det X'X)^(-1/runs).  Although Gosset
+will search for D-optimal designs if desired, we generally
+recommend using I-optimal designs instead.
+For further information see Sect. 2, 4.4, 4.7, 12 of the manual.
+To specify this criterion say (for example)
+% design type=D runs=18 n=10
+See also: help C-optimal, help I-optimal, etc., help type,
+help design, help dv, help manual
+TAIL
+HEADER E-optimal
+
+An E-optimal design is one which minimizes the ev-value of the
+design, defined to be the largest eigenvalue of (X'X)^(-1).  Although Gosset
+will search for E-optimal designs if desired, we generally
+recommend using I-optimal designs instead.
+For further information see Sect. 2, 4.4, 4.7, 12 of the manual.
+To specify this criterion say (for example)
+% design type=E runs=18 n=10
+See also: help F-optimal, help I-optimal, etc., help type,
+help design, help ev, help manual
+TAIL
+HEADER F-optimal
+
+An F-optimal design means "E-optimal, given that you may lose a run".
+More precisely it attempts to minimize the fv-value of the design,
+defined to be the maximum of the ev-values of the design and all
+subdesigns formed by omitting one run.  For definition of ev-value
+see help E-optimal.
+Example: % design type=F runs=21 n=10
+For further information see Sects. 4.8 and 12 of the manual.
+See also: help E-optimal, help fv, help types, help design, help manual
+TAIL
+HEADER FAQ
+
+Answers to Frequently Asked Questions.
+
+o  Only a Unix version of Gosset is presently available.
+It will run on any Unix platform, the bigger the better.
+
+o  The package: .5MB for cpio file of source, .5MB for manual.ps,
+3.5MB for library. Available from netlib@research.att.com in
+directory att/math/sloane/gosset, but the source is only placed
+there by prior arrangement.  Contact njas@research.att.com
+(See also: help getting)
+
+o  For the algorithms used in Gosset, see: help documentation.
+
+o  For real-life applications of Gosset, see: help applications
+
+o  "The designs produced by Gosset aren't always orthogonal -
+does that matter?"  Not very much!  It mattered 60 years ago
+when the results were analyzed by hand, but not now that the analysis
+is done by computer.  Orthogonal designs require more runs.  Runs
+cost money, and with Gosset you can specify exactly how many runs
+you want.  If an orthogonal design is possible, Gosset will usually find one.
+
+o  "Your design often contain awkward values, like Temp=52.4, which
+the machine operators won't like."  It usually doesn't change the
+efficiency of the design significantly if the design points are
+rounded off to nicer values.  Gosset makes it easy to check the
+effect of such changes, see: help rounding-values.
+
+o  Designs are produced by Gosset with the runs listed in a fairly
+arbitrary order.  Nevertheless the order of the runs should be
+properly randomized before the experiments are actually run.
+
+o  When using a modeling region different from the measurement region,
+it doesn't matter whether primed or unprimed variables appear in the model
+(see also: help modeling-region).
+TAIL
+HEADER HOW-TO-USE
+
+
+Before running Gosset for the first time we recommend that you
+create a directory GOSSET to contain all the sub-directories
+that Gosset will create, and always run gosset from this directory.  Thus:
+$ mkdir GOSSET
+$ cd GOSSET
+$ gosset  (to run the program)
+
+Here is a sample Gosset session.
+$ gosset        runs gosset
+please type 'cd something' to name a local directory for your work
+cd workdir      you specify a working directory
+prompt %        you set up a prompt
+
+Next you specify the variables and the model using numbered lines,
+as in a simple BASIC program:
+% 10 range Temp 80 200
+% 20 range time 60 120
+% 30 range Na 1.2 1.6 
+% 40 constraint .8*Temp+.5*time<120
+% 50 model (1+Temp+time+Na)^2         (specifies full quadratic model)
+
+compile         compile it
+
+moments         compute the moments matrix
+
+design runs=14 n=10  
+                look for a 14-run design, taking the best of 10 attempts
+
+interp          print the best design found
+
+quit            exit from gosset
+
+For further information see the manual.
+See also: help range, help sphere, help discrete, help constraint,
+help model, help compile, help moments, help design, help interp,
+help examples, help manual
+TAIL
+HEADER I-optimal
+
+An I-optimal design is one which minimizes the average (or integrated)
+prediction variance (the iv-value) over the modeling region.  This value
+is given by trace {M(X'X)^(-1)}, where M is the moment matrix of the
+modeling region and X is the expanded design matrix.  This
+is the default optimality criterion used by Gosset, and is the one
+we recommend.  It coincides with D-optimality in simple cases.
+(More precisely, the default type is the last one named, or type=I
+if none has been named yet.)
+For further information see Sect. 2, 4.4, 4.7, 12 of the manual.
+To specify this criterion say (for example)
+% design type=I runs=18 n=10
+See also: help A-optimal, help D-optimal, help J-optimal, etc., help type,
+help design, help iv, help manual
+TAIL
+HEADER J-optimal
+
+A J-optimal design means "I-optimal, given that you may lose a run".
+More precisely it attempts to minimize the jv-value of the design,
+defined to be the maximum of the iv-values of the design and all
+subdesigns formed by omitting one run.  For definition of iv-value
+see help I-optimal.
+Example: % design type=J runs=21 n=10
+For further information see Sects. 4.8 and 12 of the manual.
+See also: help I-optimal, help jv, help types, help design, help manual
+TAIL
+HEADER P-optimal
+
+A "P-optimal" design is another term for a best packing.
+For further information see Sect. 4.11, 7.20, 12 of the manual.
+See also: see help packings, help pv, help manual
+TAIL
+HEADER Plackett-Burman
+
+Plackett-Burman (or Hadamard) designs can be obtained in 3 ways:
+
+o  From the library of orthogonal arrays in netlib: see 
+help orthogonal arrays.  Designs with up to 200 factors are available.
+
+o  Designs with up to 31 factors can be extracted from Gosset's library
+of precomputed designs in codelib.a.  Suppose you want a Plackett-Burman
+design with 8 runs, 7 factors and resolution III (i.e. strength 2).  This
+is both I- and D-optimal for a linear model with 7 factors, so the
+Gosset specification is:
+% 10 discrete a1 a2 a3 a4 a5 a6 a7
+% 20 model 1+a1+a2+a3+a4+a5+a6+a7
+% compile
+% moments
+% design type=I runs=8 program=lib  [searches the library!]
+% interp precision=0  [to print the result as an inteher matrix]
+
+o  Or you can simply ask Gosset to search for an optimal design:
+% design type=I runs=8 n=20 processors=3
+This has the advantage that you can get a design with any number
+of factors and any number of runs (useful in cases when P.-B. designs
+don't exist!).
+For further information see Sect. 7.10, 10.1.3 of the manual.
+See also: help orthogonal arrays, help examples-linear, help manual
+TAIL
+HEADER S-interface
+
+# The following S script, courtesy of Anne Freeny, takes output from
+# "interp", for example from
+#	interp v.4.20.aaac >MYFILE
+# and makes it into a data frame, or if desired an S object of class design.
+#  The safest way to read the script into S is by doing
+#       help S-interface >GOS.FUN
+#  then in S do (say)
+#       source("/usr/njas/GOSSET/testdir/GOS.FUN")
+#  and then you can use it by typing (for example)
+#       expt1 <- read.gosset("/usr/njas/GOSSET/testdir/MYFILE", Design = F)
+
+read.gosset <- function(file, Design = F) {
+	temfile <- tempfile("awk")
+awkprog <- "'BEGIN {slop = 1 }
+   { if(NF == 1 && slop == 1)  { if(substr($1, 1, 1) == \"#\") next
+			else slop = 2 }
+	else if( slop == 2) { if(NF == 0) next 
+				else print $0
+}
+}'"
+	unix(paste("awk ", awkprog, file, ">", temfile))
+	on.exit(unlink(temfile))
+	datafr <- read.table(temfile , header = T)
+	variables <- substring(names(datafr), 1, 1) != "."
+	gos.design <- datafr[, variables]
+	if(Design) gos.design <- design(gos.design)
+	gos.design
+}
+TAIL
+HEADER START
+
+For running Gosset:
+Some people find it convenient to create a file called START, containing
+cflags none
+prompt %
+and always running gosset by typing
+$ gosset
+please type cd something...
+<START
+%
+This sets a prompt, and turns off the optimization of the C programs.
+Alternatively, you can create a file called (say) gosset.sh, containing
+gosset 'cflags none' 'prompt %'
+and then invoke  gosset.sh  to run Gosset.
+For further information see Sect. 8.5, 8.12 of the manual.
+For first-time users of Gosset, see help HOW-TO-USE.
+See also: help cflags, help prompt, help manual
+TAIL
+HEADER WARNINGS
+
+WARNINGS
+o  Minimal designs are dangerous because you get a poor estimate of
+the experimental variability, a poor estimate of the model, and because
+a single bad observation can ruin the results.  See Sect. 1 of manual,
+also "help minimal-design"
+o  Before doing anything important that is based on the results
+of an experimental design you should consult a professional statistician.
+Neither AT&T nor the authors will be responsible for misuse of this program.
+o  Running "cleanup" or "cleanup all" will remove many working-directory
+files that are not ALL-UPPERCASE; if you want to keep important
+files in the working directories, name them ALL-UPPERCASE or carefully
+study the commands issued by "cleanup."  Gosset thinks the working
+directories belong to it.  See Sect. 8.3 of manual or "help cleanup".
+o  In inequality constraints, < is the same as <=, and > is the same as >=
+(since everything is floating point).  See Sect. 3.6 of manual,
+or "help constraints".
+o  Gosset is copyright 1991-1994 by R. H. Hardin and N. J. A. Sloane.
+It is not in the public domain.
+See also: help manual
+TAIL
+HEADER abbreviations
+
+c	same as	compile
+d	same as	design
+l	same as list
+m	same as	moments
+q	same as	quit
+s	same as	status
+t	same as	trace
+?	same as	help
+TAIL
+HEADER acheck
+
+% acheck filename  checks if filename is a legal design for the present
+problem, and if so prints the AV-value.
+% acheck ../codelib.a|grep -v BAD  searches an archive
+For further information see Sect. 8.2 of the manual.
+See also: help check, help dcheck, etc., help manual
+TAIL
+HEADER applications
+
+For real-life applications of Gosset, see:
+
+O. Nalamasu, A. Freeny, E. Reichmanis, N.J.A. Sloane, L. F. Thompson,
+Optimization of Resist Formulation and Processing with Disulfone Photo Acid Generators
+Using Design of Experiments, AT&T Bell Labs Memorandum, 1993
+
+R. H. Hardin and N. J. A. Sloane,
+A New Approach to the Construction of Optimal Designs,
+J. Statistical Planning and Inference, volume 37, 1993, pages 339-369;
+also DIMACS Technical Report 93-47, August 1993.
+
+C. W. Carter, Jr., and Y. Yin,
+Quantitative Analysis in the Characterization and Optimization of
+Protein Crystal Growth,
+Acta Cryst., D50 (1994), pp. 572-590.
+
+For mathematical studies of designs constructed with Gosset (or with a
+modified version of the program), see the second paper above, and:
+
+R. H. Hardin and N. J. A. Sloane, New Spherical 4-Designs,
+Discrete Mathematics, volume 106/107, 1992, pages 255-264
+(Topics in Discrete Mathematics, vol. 7, "A Collection
+of Contributions in Honour of Jack Van Lint", ed. P. J. Cameron
+and H. C. A. van Tilborg, North-Holland, 1992.)
+
+R. H. Hardin and N. J. A. Sloane,
+Expressing ( a^2 + b^2 + c^2 + d^2 )^2 as a Sum of 23 Sixth Powers
+Journal of Combinatorial Theory, 1994 to appear.
+Also DIMACS Technical Report 93-54, August 1993.
+
+R. H. Hardin and N. J. A. Sloane,
+An Improved Snub Cube and Other New Spherical Designs in Three Dimensions
+Discrete Comp. Geom., submitted.
+TAIL
+HEADER archives
+
+See help libraries, help codelib.a, help classic.a,
+help orthogonal-arrays
+TAIL
+HEADER av
+
+% av   computes av-value of the current best design (for definition see
+help A-optimal).
+% av v.4.20.best  computes the av-value of the named design.
+For further information see Sect. 5.3, 12 of the manual.
+See also: help A-optimal, help iv, help manual
+TAIL
+HEADER ball
+
+To define variables that together lie within a sphere (or ball):
+10 sphere x y z
+says x,y,z lie in the sphere of radius 1 centered at the origin.
+20 sphere d e center 2 -1 radius .5
+says d,e lie in the sphere of radius .5 centered at 2, -1.
+For further information see Sect. 3.3 of the manual.
+See also: help range, help discrete, help constraint, help manual
+TAIL
+HEADER batch-jobs
+
+To run a batch job, create a file called (say) job5 containing the lines:
+cd 5disc
+10 discrete a b c 0 1 2 3
+20 model (1+a+b+c)^2-a^2
+compile
+moments
+wait
+design runs=24 n=100
+wait
+interp
+quit
+(the wait lines are essential!)
+and run it with
+$ gosset -echo <job5 &
+or
+$ gosset -echo <job5 >out5 &
+For further information see Sect. 7.7 of the manual.
+See also: help wait, help manual
+TAIL
+HEADER bcheck
+
+% bcheck filename  checks if filename is a legal design for the present
+problem, and if so prints the BV-value.
+% bcheck ../codelib.a|grep -v BAD  searches an archive
+For further information see Sect. 8.2 of the manual.
+See also: help check, help dcheck, etc., help manual
+TAIL
+HEADER block-designs
+
+To construct a quadratic 4-variable design with 27 runs in 3 blocks of 9:
+% 10 range x1 x2 x3 x4
+% 20 model (1+x1+x2+x3+x4)^2-1
+% 30 misc K=9
+% 40 cmatrix double cmatrix(i,j,n) {
+% 50 cmatrix  if(i==j)return 1-1.0/K;
+% 60 cmatrix  if(i/K==j/K)return -1.0/K;
+% 70 cmatrix  return 0;
+% 80 cmatrix }
+% compile
+% moments
+% design runs=27 n=20
+(You should get a design with IV about .252)
+For further information see Sect. 4.10, 7.18. 7.19 of the manual.
+See also: help examples-blocks, help manual
+TAIL
+HEADER break
+
+To interrupt a Gosset run, see help interrupt
+TAIL
+HEADER bv
+
+% bv   computes bv-value of the current best design (for definition see
+help B-optimal).
+% bv v.4.20.best  computes the bv-value of the named design.
+For further information see Sect. 5.3, 12 of the manual.
+See also: help B-optimal, help iv, help manual
+TAIL
+HEADER ccheck
+
+% ccheck filename  checks if filename is a legal design for the present
+problem, and if so prints the CV-value.
+% ccheck ../codelib.a|grep -v BAD  searches an archive
+For further information see Sect. 8.2 of the manual.
+See also: help check, help dcheck, etc., help manual
+TAIL
+HEADER cd
+
+The cd command changes to a new working directory.  There is no
+hierarchy: everything refers to the base directory where Gosset
+was started.  WARNING: you take a copy of the current program with you!
+To be safe, always follow a cd command with "list".
+For further information see Sect. 8.1 of the manual.
+See also: help list, help manual
+TAIL
+HEADER cflags
+
+To speed up compilation it is a good idea to turn off the optimization
+of the C programs, which can be combined with setting the gosset prompt, by
+1. Running gosset with
+$ gosset 'cflags none' 'prompt %'
+or
+2. Making a file called (say) START, containing
+cflags none
+prompt %
+and doing
+$ gosset
+please type cd something...
+<START
+%
+or
+3. Simply typing
+cflags none
+prompt %
+%
+For further information see Sect. 8.5, 8.12 of the manual.
+See also: help prompt, help manual
+TAIL
+HEADER changes
+
+For a list of changes made to Gosset, send email to
+netlib@research.att.com  saying 
+	send changes from att/math/sloane/gosset
+TAIL
+HEADER check
+
+% check filename  checks if filename is a legal design for the present
+problem, and if so prints the IV-value.
+% check ../codelib.a|grep -v BAD  searches an archive
+For further information see Sect. 8.2 of the manual.
+See also: help dcheck, etc., help manual
+TAIL
+HEADER classic.a
+
+Gosset includes a small library of classical designs, claasic.a,
+in Unix archive format.
+For a description of its contents, see Sect. 10.4 of the manual.
+The procedure for extracting designs is the same as for extracting
+designs from codelib.a, except that the search path should first be
+set by typing:
+% search ../classic.a
+See the examples in: help examples-library, help Plackett-Burman.
+See also: help codelib.a, help search, help manual
+TAIL
+HEADER cleanup
+
+% cleanup   removes many files from the current directory that it
+thinks are not likely to be valuable.
+% cleanup all, typed after calling Gosset but before typing cd anything,
+will run cleanup in every subdirectory that contains an esse.program file.
+WARNING:  TO PROTECT YOUR OWN FILES IN THESE DIRECTORIES, GIVE THEM NAMES
+THAT ARE ALL CAPITAL LETTERS, SO THAT CLEANUP DOES NOT REMOVE THEM!
+AFTER LABORIOUSLY TYPING IN A DESIGN BY HAND, DON'T CALL IT v.6.24.mine,
+INSTEAD CALL IT V.6.24.MINE, SO THAT CLEANUP DOESN'T DELETE IT!
+For further information see Sect. 8.3 of the manual.
+See also: help esse.program2, help manual
+TAIL
+HEADER cmatrix
+
+cmatrix lines are used when specifying a block-design.
+For further information see Sect. 4.10, 7.18 of the manual.
+See also: help block-designs, help manual
+TAIL
+HEADER codelib.a
+
+Gosset contains an extensive library of pre-computed designs, the result of
+literally years of searching.  It is the the archive
+file codelib.a, and occupies about 3.5MB.
+For a description of its contents, see Sect. 10 of the manual.
+For example of extracting designs from the library, 
+see help examples-library, help Plackett-Burman.
+TAIL
+HEADER comment
+
+The design specification can include comment lines, as in
+50 comment Design for Dave Doehlert Jan 12 1991
+60 comment Run this with:  design runs=25 type=D
+For further information see Sect. 8.4 of the manual.
+See also: help manual
+TAIL
+HEADER compile
+
+"compile" (abbreviation: c) is the first of the three main Gosset
+commands for finding a design.
+You first specify the variables and the model by means of a series of
+numbered lines, rather like a simple BASIC program. The "compile" command
+then reads these lines and produces various header files that are used
+by Gosset to search for the design.
+For examples see help HOW-TO-USE, help examples.
+If the compilation is successful, a tag is given to identify the program,
+a copy of it (omitting any "start" lines) is placed in the program.log file,
+the relationship between the original variables and the internal variables
+is reported, as well as a list of the terms appearing in the final
+version of the model (after all equality constraints have been removed),
+and also the number of terms in the model (which is the minimal
+number of runs required in the design).
+For further information see Sect. 4.1, 4.2 of the manual.
+See also: help HOW-TO-USE, help internal-variables, help program-log,
+help tag, help manual
+TAIL
+HEADER compiler
+
+% compiler lcc   for example would change the C compiler from "cc" to "lcc"
+For further information see Sect. 8.5 of the manual.
+See also: help cflags, help manual
+TAIL
+HEADER constraint
+
+Linear inequality or equality constraints may be imposed: 
+40 constraint x+y-2*z<.8
+40 constraint x+y-2*z<=.8   (same, since all variables are floating point)
+50 constraint protein+fat+carb+flavor=100
+(NB: not all the variables in an equality constraint may be discrete.)
+For further information see Sect. 3.6 of the manual.
+See also: help manual
+TAIL
+HEADER contravariant
+
+Variables can be specified in either contravariant or covariant
+form:  see help covariant for further information.
+TAIL
+HEADER controlling-search
+
+There are several ways to control how Gosset searches for a design.
+o  In the design commmand, via the options n=, program=, time=, 
+steps=, processors=
+See: help design, help n=, help program=
+o  While the design command is running, use the commands
+examine, status, trace, watch (status is the most useful).
+See: help examine, help status, help trace, help watch
+For further information see Sect. 4, 6 of the manual.
+See also: help manual
+TAIL
+HEADER copyright-notice
+
+The program Gosset was developed at AT&T Bell Labs in 1991-1994 by
+R. H. Hardin and N. J. A. Sloane, and is copyright 1991-1994
+by R. H. Hardin and N. J. A. Sloane.
+TAIL
+HEADER correlated-errors
+
+Normally one assumes that the errors in successive runs are independent,
+with mean 0 and constant variance.  However,
+Gosset can also handle the more general situation
+where the errors have mean 0 and any fixed covariance
+matrix C that is known in advance.
+This matrix C is specified by including  "samplecv"
+lines in the program specification.  These lines should contain
+a C program that defines the covariance matrix, as illustrated by
+% 10 sphere x y
+% 20 model (1+x+y)^2
+% 30 samplecv double samplecv(i,j,runs) {
+% 40 samplecv     if(i==j)return 1.;
+% 50 samplecv     if(i/2==j/2)return 0.8;
+% 60 samplecv     return 0.0;
+% 70 samplecv }
+ 
+The function samplecv (with the same name as the Gosset command)
+must be of type double, and return the covariance of the
+ith and jth samples.  The third argument, runs, is the number of runs
+in the current design, in case the user needs it.
+ 
+Any C operations, including reading files, are possible here.
+Note that C subscripts start with 0, not 1, so i=0 is the first sample.
+ 
+The function is called in natural order for initializations, but
+needn't be very fast because it's not called thereafter.  (It may
+however be called more than once.)
+The diagonal entries of C give the sample variances, which no longer
+need be equal.
+ 
+The example given above defines the covariance matrix
+
+1	.8	0	0	0	...
+.8	1	0	0	0	...
+0	0	1	.8	0	...
+0	0	.8	1	0	...
+0	0	0	0	1	...
+0	0	0	0	.8	...
+
+which describes a design used for measurements on eyes.
+The measurements are made in pairs (left eye, then right eye),
+with a correlation of .8 between measurements in a pair,
+successive pairs being independent.  These designs are described in
+more detail in Sect. 7.17 of the manual.
+ 
+A complicated covariance matrix C is best read from a file.
+If C is stored in "MYFILE" in the base directory then the following
+samplcv lines accomplish the task:
+
+% 30 samplecv double samplecv(i,j,n) {
+% 40 samplecv 	static double *a;
+% 50 samplecv 	int k;
+% 60 samplecv 	FILE *f;
+% 70 samplecv	char in[100];
+% 80 samplecv 	if(a==0) {
+% 90 samplecv 		a=(double*)malloc(n*n*sizeof*a);
+% 100 samplecv 		f=fopen("MYFILE","r");
+% 110 samplecv 		if(a==0||f==0) {
+% 120 samplecv 			fprintf(stderr,"can't setup samplecv\en");
+% 130 samplecv 			exit(1);
+% 140 samplecv			}
+% 150 samplecv 		for(k=0; k<n*n&&fgets(in,sizeof in,f); k++) a[k]=atof(in);
+% 160 samplecv		if(k!=n*n||fgets(in,sizeof in,f)) {
+% 170 samplecv			fprintf(stderr,"can't synchronize samplecv\en");
+% 180 samplecv			exit(1);
+% 190 samplecv				}
+% 200 samplecv 		fclose(f);
+% 210 samplecv		}
+% 220 samplecv 	return a[i*n+j];
+% 230 samplecv	}
+
+If C is instead in the working directory, replace "MYFILE"
+by (say) "workdir/MYFILE".  "MYFILE" is expected to contain one number per line.
+It is immaterial whether the entries are arranged by rows or by columns,
+since C is symmetric.
+Comments printed on stderr starting with "can't" are printed by gosset,
+which explains the slightly awkward wording used here.
+
+For further information see Sect. 4.9, 7.17 of the manual.
+See also: help manual
+
+If this message went by too fast to read, you can save it on a file by:
+help correlated-errors >filename
+TAIL
+HEADER correlation-matrix
+
+One usually assumes that the errors in successive measurements
+are independent.  If this is not so, and the covariance matrix
+can be guessed, Gosset can still find optimal designs.
+See the example in help correlated-errors, and also Sects. 
+4.9 and 7.17 of the manual.
+TAIL
+HEADER covariant
+
+Variables can be defined by either contravariant or covariant
+specifications.  For example, if we want x and y to lie in
+a circle with center x=2, y=-1 and radius .5, we could say:
+% 10 sphere center 2 -1 x y radius .5
+If we call that a contravariant specification of scaling,
+we may also use a covariant specification, as in
+% 10 sphere 2*(x-2) 2*(y+1)
+This produces the same result but is often more natural.
+
+For example, if we want to avoid simultaneous extremes of
+pressure and temperature, we might put them in a sphere:
+% 20 sphere (temperature-98.6)/10 (pressure-30)/2
+in covariant form, scaling the units to a common radius.
+Expressions may be arbitrarily complicated, but have to
+reduce to a linear term in one unknown plus a constant.
+
+We may combine the two forms:
+% 20 sphere (temperature-98.6)/10 (pressure-30)/2 radius 2
+if we first equalize the units of pressure and temperature and
+then allow them to vary a bit.
+For further information see Sect. 3.1 of the manual.
+See also: help sphere, help range, help discrete, help manual
+TAIL
+HEADER cube
+
+To define variables that range continuously over a cube,
+use the "range" specification, as in:
+10 range Temp 80 150  specifies that Temp is a continuous variable
+     ranging from 80 to 150
+20 range a b c        specifies that a,b,c are continuous variables
+     ranging from -1 to +1 (the default).
+For further information see Sect. 3.3 of the manual.
+See also: help range, help sphere, help discrete, help constraint, help manual
+TAIL
+HEADER cv
+
+% cv   computes cv-value of the current best design (for definition see
+help C-optimal).
+% cv v.4.20.best  computes the cv-value of the named design.
+For further information see Sect. 5.3, 12 of the manual.
+See also: help C-optimal, help iv, help manual
+TAIL
+HEADER dcheck
+
+% dcheck filename  checks if filename is a legal design for the present
+problem, and if so prints the DV-value.
+% dcheck ../codelib.a|grep -v BAD  searches an archive
+For further information see Sect. 8.2 of the manual.
+See also: help check, help acheck, etc., help manual
+TAIL
+HEADER delete
+
+"delete" deletes some or all of the lines in the current program.
+Examples:
+% delete 10
+% delete 100 200   (deletes lines 100 through 200)
+% delete           (deletes all lines)
+For further information see Sect. 8.6 of the manual.
+See also: help manual
+TAIL
+HEADER design
+
+"design" (abbreviation: d) is the third main Gosset command,
+and initiates the search for designs.  Simple version:
+% design runs=18 n=10
+which looks for an 18-run design, taking the best of 10 attempts.
+Other commonly used options are illustrated by
+% design runs=18 n=10 type=I time=10000 steps=500 tiny=1e-5 processors=2
+which looks for an I-optimal design, halting each search after 10000 secs
+or 500 steps, with a smallest step size of 1e-5, and running two
+processors simultaneously.  For the "program=" option, see help program=.
+For further information see Sect. 4 of the manual.
+See also: help HOW-TO-USE, help runs, help type, help I-optimal,
+help tiny, help processors, help I-optimal, help manual
+TAIL
+HEADER discrete
+
+Quantitative discrete variables are specified by lines such as
+% 10 discrete Temp1 Temp2 90 95 100
+which specifies that Temp1 and Temp2 are discrete variables that can
+take only the values mentioned.
+Equally spaced values may be specified with the #values keyword, as in
+% 10 discrete Temp1 Temp2 90 100 #values 3
+which is equivalent to the first version.
+
+Qualitative variables that take only 2 values can be handled as if
+they were numerical variables:
+% 20 discrete material "glass" "plastic"
+("glass" will be assigned the value -1 and "plastic" +1).
+For qualitative variables taking more than 2 values, see: help qualitative.
+
+Discrete variables may be required to satisfy constraints just as
+continuous variables.  However, not all the variables in an equality
+constraint may be discrete.  For a trick to get around this, see example
+7.21.2 in the manual.
+
+For further information see Sect. 3.4 of the manual.
+See also: help constraint, help primed-variables, help interpolation,
+help modeling region, help manual
+TAIL
+HEADER documentation
+
+The principles underlying the Gosset program are described in
+R. H. Hardin and N. J. A. Sloane, A new approach to the
+construction of optimal designs, J. Stat. Planning and Inference,
+vol. 37 (1993), pp. 339-369.  This paper is available in
+postscript format: send email to  netlib@research.att.com
+saying     send design.ps from att/math/sloane/doc
+See also: help applications, help manual
+TAIL
+HEADER dv
+
+% dv   computes dv-value of the current best design (for definition see
+help D-optimal).
+% dv v.4.20.best  computes the dv-value of the named design.
+For further information see Sect. 5.3, 12 of the manual.
+See also: help D-optimal, help iv, help manual
+TAIL
+HEADER echeck
+
+% echeck filename  checks if filename is a legal design for the present
+problem, and if so prints the EV-value.
+% echeck ../codelib.a|grep -v BAD  searches an archive
+For further information see Sect. 8.2 of the manual.
+See also: help check, help dcheck, etc., help manual
+TAIL
+HEADER error-correcting
+
+Gosset can produce designs that are intended to protect against
+the loss of one of the measurements.  See in particulat help J-optimal,
+and also help B-optimal, help C-optimal, help F-optimal.
+TAIL
+HEADER errors
+
+Common errors are:
+o Forgetting to specify a model
+o Illegal spaces:  say  10 constraint a+b<=1  (not a + b <= 1)
+o Forgetting everything is floating point!  E.g. a+b<1 is same as a+b<=1
+o Imposing too many constraints, leaving insufficient room for a design
+  (produces warning: "can't find random start...")
+o Trying to call an editor from inside Gosset - this is not possible.
+For further information see Sect. 11 of the manual.
+See also: help manual
+TAIL
+HEADER esse.programs
+
+The files esse.program, esse.program2, etc. in a directory are
+versions of the last successfully compiled program - and signify
+that this is a Gosset working directory!
+For further information see Sect. 8.1 of the manual.
+See also: help old, help cleanup, help manual
+TAIL
+HEADER ev
+
+% ev   computes ev-value of the current best design (for definition see
+help E-optimal).
+% ev v.4.20.best  computes the ev-value of the named design.
+For further information see Sect. 5.3, 12 of the manual.
+See also: help E-optimal, help iv, help manual
+TAIL
+HEADER examine
+
+% examine design.0 filename time=20  causes the design process
+mentioned to write its current solution into a file
+named filename.  The design process then continues as before.
+For further information see Sect. 6.4 of the manual.
+See also: help controlling search, help status, help watch, help manual
+TAIL
+HEADER examples
+
+Two examples to check that the program is running correctly:
+
+10 range a b 
+20 model 1+a+b
+compile
+moments
+design runs=12 n=20     You should get a design with IV=0.1388888889
+
+10 range a b c 0 1
+20 range d 0 .2
+30 range e .01 .05
+40 constraint a+b+c+d+e=1
+50 model (1+a+b+c+d+e)^2
+compile
+moments n=1000000
+design runs=15 n=20     You should get a design with IV about .598
+
+For other examples see help examples-linear, help examples-quad,
+help examples-interact, help examples-extrapol, help examples-interpol,
+help examples-packing, etc.
+Further examples will be found in Sect. 7 of the manual.
+See also: help manual
+TAIL
+HEADER examples-D-opt
+
+Here is an example which illustrates a weakness of the D-optimality
+criterion for anything other than linear models.  This is an interaction
+design with 3 variables in the range -1 to 1:
+% 10 range a b c
+% 20 model 1+a+b+c+a*b+a*c+b*c
+% compile
+% moments
+% design type=D runs=7 n=10
+% interp
+testdir/d.7.best
+  a       b       c    
+
+ 1.0000  1.0000  0.5123
+ 1.0000 -1.0000  1.0000
+ 1.0000 -1.0000 -1.0000
+-1.0000  1.0000  1.0000
+-1.0000  1.0000 -1.0000
+-1.0000 -1.0000  1.0000
+-1.0000 -1.0000 -1.0000
+% dv
+    testdir/d.7.best       0.168237524079
+% iv
+    testdir/d.7.best       0.583333333333
+
+If we now edit this design, changing the third coordinate of the
+first point from 0.5123 to say 4999.5, we find that the dv-value does
+not change!  The dv-value is actually independent of this coordinate.
+
+In contrast the I-optimal design is unique:
+% design type=I runs=7 n=10 
+% interp
+testdir/v.7.best
+  a       b       c    
+
+ 1.0000 -1.0000 -1.0000
+-1.0000  1.0000 -1.0000
+-1.0000 -1.0000  1.0000
+-0.4907  1.0000  1.0000
+ 1.0000 -0.4907  1.0000
+ 1.0000  1.0000 -0.4907
+-1.0000 -1.0000 -1.0000
+
+% iv
+    testdir/v.7.best       0.398109856570
+% dv
+    testdir/v.7.best       0.176922654770
+For further information see Sect. 12 of the manual.
+See also: help I-optimal, help D-optimal, help iv, help dv, help manual
+TAIL
+HEADER examples-blocks
+
+A larger example of a block design, a central composite design in 3 blocks.
+
+To test Gosset, we decided to see if it would find the
+classical central composite design (as in Box and Draper, Empirical
+Model-Building and Response Surfaces, Wiley, 1987, p. 514),
+starting from two blocks of 9 = 8 + 1 points each.
+The result was a surprise.
+
+We posed the problem as follows.
+Find a D-optimal design with 27 runs in three blocks of size 9;
+for a quadratic function of four variables in a sphere of radius 2;
+given that the first block should consist of the
+2^4-1 fractional factorial design with abcd = +1,
+supplemented by a measurement at the origin;
+the second block should consist of the
+2^4-1 fractional factorial design with abcd = -1,
+also supplemented by a measurements at the origin;
+the problem is to find an optimal choice for the
+third block of size 9.
+
+The first gosset formulation of this problem that we tried was:
+
+10 sphere a b c d radius 2
+20 model (1+a+b+c+d)^2-1
+30 misc K=9
+40 cmatrix double cmatrix(i,j,n) {
+50 cmatrix	if(i==j)return 1-1.0/K;
+60 cmatrix	if(i/K==j/K)return -1.0/K;
+70 cmatrix	return 0;
+80 cmatrix }
+ 
+90 use a=1 b=1 c=1 d=1 
+100 use a=1 b=1 c=-1 d=-1 
+110 use a=1 b=-1 c=1 d=-1 
+120 use a=1 b=-1 c=-1 d=1 
+130 use a=-1 b=1 c=1 d=-1 
+140 use a=-1 b=1 c=-1 d=1 
+150 use a=-1 b=-1 c=1 d=1 
+160 use a=-1 b=-1 c=-1 d=-1 
+170 use a=0 b=0 c=0 d=0 
+ 
+180 use a=1 b=1 c=1 d=-1 
+190 use a=1 b=1 c=-1 d=1 
+200 use a=1 b=-1 c=1 d=1 
+210 use a=1 b=-1 c=-1 d=-1 
+220 use a=-1 b=1 c=1 d=1 
+230 use a=-1 b=1 c=-1 d=-1 
+240 use a=-1 b=-1 c=1 d=-1 
+250 use a=-1 b=-1 c=-1 d=1 
+260 use a=0 b=0 c=0 d=0 
+ 
+design type=D runs=27 n=20
+ 
+Here is the result.
+NIST/d.27.best
+  a      b      c      d   
+
+ 1.000  1.000  1.000  1.000
+ 1.000  1.000 -1.000 -1.000
+ 1.000 -1.000  1.000 -1.000
+ 1.000 -1.000 -1.000  1.000
+-1.000  1.000  1.000 -1.000
+-1.000  1.000 -1.000  1.000
+-1.000 -1.000  1.000  1.000
+-1.000 -1.000 -1.000 -1.000
+ 0.000  0.000  0.000  0.000
+ 
+ 1.000  1.000  1.000 -1.000
+ 1.000  1.000 -1.000  1.000
+ 1.000 -1.000  1.000  1.000
+ 1.000 -1.000 -1.000 -1.000
+-1.000  1.000  1.000  1.000
+-1.000  1.000 -1.000 -1.000
+-1.000 -1.000  1.000 -1.000
+-1.000 -1.000 -1.000  1.000
+ 0.000  0.000  0.000  0.000
+ 
+ 2.000  0.000  0.000  0.000
+-2.000  0.000  0.000  0.000
+ 0.000  2.000  0.000  0.000
+ 0.000 -2.000  0.000  0.000
+ 0.000  0.000  0.750  1.854
+ 0.000  0.000 -0.750  1.854
+ 0.000  0.000  1.995 -0.137
+ 0.000  0.000 -1.995 -0.137
+ 0.000  0.000  0.000 -2.000
+ 
+dv
+      nist/d.27.best       0.529987240185
+ 
+The program has cleverly placed five points of the last
+block at the vertices of a pentagon,
+instead of at the origin and the vertices of a square!
+This gives a slightly better dv-value than the central composite design.
+
+So we told it to place one point of the last block
+at the origin (see line 270), and this time it immediately found
+the star points plus center.
+
+10 sphere a b c d radius 2
+20 model (1+a+b+c+d)^2-1
+30 misc K=9
+40 cmatrix double cmatrix(i,j,n) {
+50 cmatrix	if(i==j)return 1-1.0/K;
+60 cmatrix	if(i/K==j/K)return -1.0/K;
+70 cmatrix	return 0;
+80 cmatrix }
+ 
+90 use a=1 b=1 c=1 d=1 
+100 use a=1 b=1 c=-1 d=-1 
+110 use a=1 b=-1 c=1 d=-1 
+120 use a=1 b=-1 c=-1 d=1 
+130 use a=-1 b=1 c=1 d=-1 
+140 use a=-1 b=1 c=-1 d=1 
+150 use a=-1 b=-1 c=1 d=1 
+160 use a=-1 b=-1 c=-1 d=-1 
+170 use a=0 b=0 c=0 d=0 
+ 
+180 use a=1 b=1 c=1 d=-1 
+190 use a=1 b=1 c=-1 d=1 
+200 use a=1 b=-1 c=1 d=1 
+210 use a=1 b=-1 c=-1 d=-1 
+220 use a=-1 b=1 c=1 d=1 
+230 use a=-1 b=1 c=-1 d=-1 
+240 use a=-1 b=-1 c=1 d=-1 
+250 use a=-1 b=-1 c=-1 d=1 
+260 use a=0 b=0 c=0 d=0 
+270 use a=0 b=0 c=0 d=0
+ 
+design type=D runs=27 n=20
+ 
+Here is the result.
+interp
+nist/d.27.best
+  a      b      c      d   
+
+ 1.000  1.000  1.000  1.000
+ 1.000  1.000 -1.000 -1.000
+ 1.000 -1.000  1.000 -1.000
+ 1.000 -1.000 -1.000  1.000
+-1.000  1.000  1.000 -1.000
+-1.000  1.000 -1.000  1.000
+-1.000 -1.000  1.000  1.000
+-1.000 -1.000 -1.000 -1.000
+ 0.000  0.000  0.000  0.000
+ 
+ 1.000  1.000  1.000 -1.000
+ 1.000  1.000 -1.000  1.000
+ 1.000 -1.000  1.000  1.000
+ 1.000 -1.000 -1.000 -1.000
+-1.000  1.000  1.000  1.000
+-1.000  1.000 -1.000 -1.000
+-1.000 -1.000  1.000 -1.000
+-1.000 -1.000 -1.000  1.000
+ 0.000  0.000  0.000  0.000
+ 
+ 0.000  0.000  0.000  0.000
+ 2.000  0.000  0.000  0.000
+-2.000  0.000  0.000  0.000
+ 0.000  2.000  0.000  0.000
+ 0.000 -2.000  0.000  0.000
+ 0.000  0.000  2.000  0.000
+ 0.000  0.000 -2.000  0.000
+ 0.000  0.000  0.000  2.000
+ 0.000  0.000  0.000 -2.000
+ 
+which is the desired central composite design.
+
+dv
+      NIST/d.27.best       0.531792968585
+
+For further information see Sect. 7.18 of the manual.
+See also: help block-designs, help manual
+
+If this message went by too fast to read, you can save it on a file by:
+help examples-blocks >filename
+TAIL
+HEADER examples-extrapol
+
+
+To find a design for extrapolating a cubic polynomial over 0<=x<=3
+from 8 measurements made in 0<=x<=1:
+% 10 range x 0 1
+% 20 range x' 0 3
+% 30 model (1+x')^3
+% compile
+% moments
+% design runs=8 n=50
+% interp
+0.0000
+0.2543
+0.2543
+0.7605
+0.7605
+0.7605
+1.0000
+1.0000
+% iv
+   3452.45
+For further information see Sect. 3.11, 7.14 of the manual.
+See also: help primed-variables, help interpolation, help manual
+TAIL
+HEADER examples-interact
+
+For an example of an interaction design, see: help examples-D-Opt
+TAIL
+HEADER examples-interpol
+
+
+To find a design for interpolating a cubic surface over a square
+from 36 measurements made at points of 5x5 grid:
+% 10 discrete a b #values 5
+% 20 range a' b'
+% 30 model (1+a'+b')^3
+% compile
+% moments
+% design runs=36 n=50 processors=4
+% interp  [we omit the design]
+% iv
+   0.183328
+For further information see Sect. 3.11 of the manual.
+See also: help primed-variables, help discrete, help extrapolation,
+help manual
+TAIL
+HEADER examples-library
+
+This example illustrates how to search the built-in library.
+We need a quadratic design for a mixture with 10 factors adding to 60.
+% 10 range a b c d e f g h i j 0 60
+% 20 constraint a+b+c+d+e+f+g+h+i+j=60
+% 30 model (1+a+b+c+d+e+f+g+h+i+j)^2
+% compile
+% moments n=1000000
+% design runs=60 program=lib
+% interp     [ we omit the design]
+% iv
+   testdir/v.60.best       0.181446436412
+Note that since the library doesn't store many digits
+of precision, if high accuracy is needed (for example for
+a theoretical study of the design) this design should now be polished
+by saying
+% design runs=60 start=v.60.best
+% interp     [ we omit the design]
+% iv
+   testdir/v.60.best       0.181309607102
+- the design has been very slightly improved.
+
+For further information see Sect. 4.4, 7.2 of the manual.
+See also: help codelib.a, help design, help Plackett-Burman, help manual
+TAIL
+HEADER examples-linear
+
+Example:  5 continuous variables, linear model, find a minimal design
+with 6 runs:
+% 10 range Temp 100 125
+% 20 range Pressure 7.15 7.25
+% 30 range Time1 50 80
+% 40 range Time2 10 14
+% 50 range Solvent 0 1
+% 60 model 1+Temp+Pressure+Time1+Time2+Solvent
+% compile
+% moments
+% design runs=6 n=50 processors=2
+% interp
+testdir/v.6.best
+Pressure Solvent   Temp  Time1 Time2 
+
+ 7.15000  0.0000 109.479 80.00 14.000
+ 7.15000  1.0000 100.000 68.63 10.000
+ 7.15000  1.0000 125.000 50.00 14.000
+ 7.21208  0.0000 125.000 50.00 10.000
+ 7.25000  0.3792 100.000 50.00 14.000
+ 7.25000  1.0000 125.000 80.00 11.517
+
+% iv
+    testdir/v.6.best       0.5331
+Note: when the number of variables is 1 less than a multiple
+of 4, this produces Plackett-Burman designs (which are also
+available from the library codelib.a, see: help codelib.a,
+help Plackett-Burman, help precomputed-linear).
+For further information see Sect. 7.10, 10.1 of the manual.
+See also: help manual
+TAIL
+HEADER examples-mixture
+
+Here is a simple mixture, with 4 variables and a quadratic model:
+% 10 range a b c d 0 1
+% 20 constraint a+b+c+d=1
+% 30 model (1+a+b+c+d)^2
+% compile
+% moments n=1000000
+% design type=I runs=10 n=20 processors=4
+% interp
+testdir/v.10.best
+  a      b      c      d       #1   
+
+ 1.0000 0.0000 0.0000 0.0000  2.0000 (the last column refers to the
+ 0.0000 1.0000 0.0000 0.0000  0.0000 constraint and can be ignored)
+ 0.0000 0.0000 1.0000 0.0000  0.0000
+ 0.0000 0.0000 0.0000 1.0000  0.0000
+ 0.4933 0.4919 0.0074 0.0074  0.9865
+ 0.4924 0.0000 0.4926 0.0150  0.9848  
+ 0.4919 0.0073 0.0075 0.4932  0.9839
+ 0.0151 0.4924 0.4925 0.0000  0.0302
+ 0.0077 0.4932 0.0072 0.4919  0.0155
+ 0.0000 0.0151 0.4925 0.4924  0.0000
+% iv
+   testdir/v.10.best       0.512112819320
+A more detaled investigation shows that the I-optimal design
+consists of 4 points like (1,0,0,0) and 6 points like
+(.4925, .4925, .0074, .0074).  This is part of a general family
+of such designs.  Details will be published elsewhere.
+For further information see Sect. 3.6, 3.7 of the manual.
+See also: help mixtures, help constraint, help model, help manual
+
+TAIL
+HEADER examples-packing
+
+To pack 6 points in a semicircle:
+% 10 sphere a b
+% 20 constraint b>=0
+% 30 model 1+a+b      [any model that mentions all the variables will do)
+% compile
+% moments n=0         [moments matrix won't be used, this sets it to identity]
+% design type=P runs=6 n=50 processors=2
+% interp
+#1:b>=0
+testdir/p.6.best
+  a      b      #1   
+
+-1.0000 0.0000 0.0000     [3rd column refers to the constraint, and
+-0.7071 0.7071 0.7071           can be ignored]
+ 0.0000 0.0557 0.0557
+ 0.0000 1.0000 1.0000
+ 0.7071 0.7071 0.7071
+ 1.0000 0.0000 0.0000
+
+% pv
+    1.306562947495        [pv-value is reciprocal of min dist between points]
+% !echo "1/1.306563; quit" | maple      [use maple to get min distance]
+    .765367
+For further information see Sect. 4.11, 7.20 of the manual.
+See also: help packings, help manual
+TAIL
+HEADER examples-quadratic
+
+(1) A simple quadratic design: 4 factors (T1, T2, temp, H2O), 20 runs,
+take the best of 10 attempts at finding a design:
+% 10 range T1 T2 20 40
+% 20 range temp 120 150
+% 30 range H2O 0.5 0.6
+% 40 model (1+T1+T2+temp+H2O)^2
+% compile
+% moments
+% design  runs=20 n=10
+% interp  [we omit the design]
+% iv      [your answer should have iv about .389] 
+
+(2) A slightly more elaborate example:  The same problem, but
+restrict each factor to only 5 levels, while still fitting model over
+whole continuous range of the parameters.  Make 20 runs, 3 of which
+should be at the mid-point of the region.
+% 10 discrete T1 T2 20 40 #values 5
+% 20 range T1' T2' 20 40
+% 30 discrete temp 120 150 #values 5
+% 40 range temp' 120 150
+% 50 discrete H2O 0.5 0.6 #values 5
+% 60 range H2O' 0.5 0.6
+% 70 model (1+T1+T2+temp+H2O)^2
+% 80 use T1=30 T2=30 temp=135 H2O=0.55
+% 90 use T1=30 T2=30 temp=135 H2O=0.55
+% 100 use T1=30 T2=30 temp=135 H2O=0.55
+% compile
+% moments
+% design  runs=20 n=30 processors=2
+% interp  [we omit the design]
+% iv      [your answer should have iv about .395]
+For further information see Sect. 7.1-7.9, 10.1 of the manual.
+See also: help manual
+TAIL
+HEADER extra
+
+extra: used when you want a design with (say) 4 more runs than a
+minimal design.  For example:
+design extra=4 n=20
+For further information see Sect. 4.4 of the manual.
+See also: help design, help manual
+TAIL
+HEADER extrapolation
+
+
+To find a design for extrapolating a cubic polynomial over 0<=x<=3
+from 8 measurements made in 0<=x<=1:
+% 10 range x 0 1
+% 20 range x' 0 3
+% 30 model (1+x')^3
+% compile
+% moments
+% design runs=8 n=50
+% interp
+0.0000
+0.2543
+0.2543
+0.7605
+0.7605
+0.7605
+1.0000
+1.0000
+% iv
+   3452.45
+For further information see Sect. 3.11, 7.14 of the manual.
+See also: help primed-variables, help interpolation, help manual
+TAIL
+HEADER fcheck
+
+% fcheck filename  checks if filename is a legal design for the present
+problem, and if so prints the FV-value.
+% fcheck ../codelib.a|grep -v BAD  searches an archive
+For further information see Sect. 8.2 of the manual.
+See also: help check, help dcheck, etc., help manual
+TAIL
+HEADER filenames
+
+Conventions for file names:
+If the file name contains only one number between dots it is the number
+of points in the design.  For example, when searching for an I-optimal design,
+v.12.best  is the current best design with 12 points (and
+the dimension is unspecified). Similarly  v.12.0  might be the output from
+processor 0 for a 12-point design.
+Files such as d.12.best, a.12.best, j.12.best, p.12.best, etc., are designs
+produced with type=D, type=A, type=J, type=P, etc.
+ 
+If there are two numbers between dots they are the internal
+(or geometric) dimension and the number of points.  For example
+v.2.12.aaab  is a (hopefully) I-optimal 2-dimensional design containing
+12 runs that is associated with the program tagged by aaab.
+Similarly, d.2.12.aaab, a.2.12.aaab, j.2.12.aaab, p.2.12.aaab, etc., are files
+produced with type=D, type=A, type=J, type=P, etc.
+ 
+Gosset imitates the shell's expansion of file names in an archive name.
+For example  % iv ../codelib.a(s.3.16.*)  will return the iv-values for
+everything in ../codelib.a that begins with s.3.16..
+This avoids having to guess the final component of the name of a library design.
+A question-mark matches any single character.
+ 
+There is an echo command for inspecting the file name expansion, as in
+% echo ../codelib.a(s.3.16.*)
+which displays all the file names in ../codelib.a that begin with s.3.16..
+
+Personal files in Gosset working directories should have FILENAMES IN
+CAPITAL LETTERS, so they aren't removed by the clean-up commands!
+
+For further information see Sect. 4.4, 4.7, 5.4, 8.3 of the manual.
+See also: help cleanup, help manual
+TAIL
+HEADER functions-in-model
+
+At the end of the "compile" stage, Gosset reports the
+number of functions in the model, that is, the number of
+unknown coefficients in the model.  This is the minimal
+number of runs that must be made.
+For further information see Sect. 3, 4 of the manual.
+See also: help model, help compile, help manual
+TAIL
+HEADER fv
+
+% fv   computes fv-value of the current best design (for definition see
+help F-optimal).
+% fv v.4.20.best  computes the fv-value of the named design.
+For further information see Sect. 5.3, 12 of the manual.
+See also: help F-optimal, help iv, help manual
+TAIL
+HEADER get
+
+% get filename  fetches filename, e.g. from an archive,
+and places it in current directory.  For example:
+% get real.a(v.5.19.aaab)  retrieves v.5.19.aaab from archive real.a
+    in current directory.
+For further information see Sect. 8.7 of the manual.
+See also: help library, help manual
+TAIL
+HEADER getting-started
+
+
+Before running Gosset for the first time we recommend that you
+create a directory GOSSET to contain all the sub-directories
+that Gosset will create, and always run gosset from this directory.  Thus:
+$ mkdir GOSSET
+$ cd GOSSET
+$ gosset  (to run the program)
+
+Here is a sample Gosset session.
+$ gosset        runs gosset
+please type 'cd something' to name a local directory for your work
+cd workdir      you specify a working directory
+prompt %        you set up a prompt
+
+Next you specify the variables and the model using numbered lines,
+as in a simple BASIC program:
+% 10 range Temp 80 200
+% 20 range time 60 120
+% 30 range Na 1.2 1.6 
+% 40 constraint .8*Temp+.5*time<120
+% 50 model (1+Temp+time+Na)^2         (specifies full quadratic model)
+
+compile         compile it
+
+moments         compute the moments matrix
+
+design runs=14 n=10  
+                look for a 14-run design, taking the best of 10 attempts
+
+interp          print the best design found
+
+quit            exit from gosset
+
+For further information see the manual.
+See also: help range, help sphere, help discrete, help constraint,
+help model, help compile, help moments, help design, help interp,
+help examples, help manual
+TAIL
+HEADER help
+
+For help about a topic, type  help topic  or  ? topic .
+Information is available about the following topics.
+Note that there is much more information in the manual than
+is given in these messages.
+A-optimal          contravariant      help               program.log
+B-optimal          controlling-search icheck             program=
+C-optimal          copyright-notice   improving-designs  prompt
+D-optimal          correlated-errors  input-from-file    put
+E-optimal          correlation-matrix installation       pv
+F-optimal          covariant          internal-variables pv-value
+FAQ                cube               interpolation      qualitative
+HOW-TO-USE         cv                 interrupt          quantitative
+I-optimal          dcheck             iv                 quit
+J-optimal          delete             jcheck             range
+P-optimal          design             jv                 read
+Plackett-Burman    discrete           kill               readme
+S-interface        documentation      lib.a              renum
+START              dv                 libraries          restarting-jobs
+WARNINGS           echeck             list               rounding-values
+abbreviations      error-correcting   macros             runs
+acheck             errors             manual             samplecv
+applications       esse.programs      maximal-det        save
+archives           ev                 maximum            search
+av                 examine            measurement-region set
+ball               examples           minimal-designs    shell
+batch-jobs         examples-D-opt     misc               simplex
+bcheck             examples-blocks    mixtures           sphere
+block-designs      examples-extrapol  model              start-points
+break              examples-interact  model-nonpoly      status
+bv                 examples-interpol  modeling-region    tag
+ccheck             examples-library   modifying-designs  tiny
+cd                 examples-linear    moments.h          trace
+cflags             examples-mixture   n=                 types
+changes            examples-packing   obtaining          unprimed-variables
+check              examples-quadratic old                unwait
+classic.a          extra              optimality-types   use-points
+cleanup            extrapolation      orthogonal-arrays  values
+cmatrix            fcheck             output-to-file     version
+codelib.a          filenames          packings           wait
+comment            functions-in-model pcheck             watch
+compile            fv                 pipes              write
+compiler           get                primed-variables
+constraint         getting-started    processors
+TAIL
+HEADER icheck
+
+% icheck filename  checks if filename is a legal design for the present
+problem, and if so prints the IV-value.  (icheck is same as check.)
+% icheck ../codelib.a|grep -v BAD  searches an archive
+For further information see Sect. 8.2 of the manual.
+See also: help dcheck, etc., help manual
+TAIL
+HEADER improving-designs
+
+There are 2 simple ways to take a design and see if Gosset can
+improve it.  (The design might have been found in a book,
+it may have come from the codelib.a archive - so not
+many digits of precision have been given, or it might be
+the result of an earlier unfinished Gosset search.)
+
+One way is
+% design runs=18 start=v.4.18.old,
+the other way uses "interp" to produce numbered start lines, as in
+% interp v.4.18.old start=100 >file
+Then
+% <file
+reads these back in to the program specification.
+
+For further information see Sect. 5.2 of the manual.
+See also: help invert, help modifying-designs, help manual
+TAIL
+HEADER input-from-file
+
+To read something from a file:
+<SOMEFILE  takes input from a file, just as if it was typed at the terminal.
+<# SOMEFILE  takes input from a file, numbering the lines 10, 20, ..., so
+these lines go into the current program.
+(Note:  private files should have upper-case names, see help cleanup)
+For further information see Sect. 8.14 of the manual.
+See also: help output-to-file, help list, help write, help pipes, help manual
+
+TAIL
+HEADER installation
+
+For installation instructions, send email to
+netlib@research.att.com  saying 
+	send readme from att/math/sloane/gosset
+For further information see Sect. 9 of the manual.
+See also: help manual
+TAIL
+HEADER internal-variables
+
+Gosset removes any redundant variables (appearing in equality
+constraints), and rescales the remaining variables to lie between
+-1 and +1.  The internal variables are called A(0), A(1), ..., and
+the compile command shows the relationship between the original
+and internal variables.
+For further information see Sect. 4.1, 5.2 of the manual.
+See also: help manual
+TAIL
+HEADER interpolation
+
+
+To find a design for interpolating a cubic surface over a square
+from 36 measurements made at points of 5x5 grid:
+% 10 discrete a b #values 5
+% 20 range a' b'
+% 30 model (1+a'+b')^3
+% compile
+% moments
+% design runs=36 n=50 processors=4
+% interp  [we omit the design]
+% iv
+   0.183328
+For further information see Sect. 3.11 of the manual.
+See also: help primed-variables, help discrete, help extrapolation,
+help manual
+TAIL
+HEADER interrupt
+
+A break or interrupt terminates the Gosset session and its children
+immediately and prematurely, leaving behind  a file 1234.input
+in the top directory.  % kill moments  or  % kill designs  causes
+an early but orderly termination of moments or design commands without
+exiting Gosset, retaining output from the command if possible.
+For further information see Sect. 8.8 of the manual.
+See also: help kill, help batch-jobs, help manual
+TAIL
+HEADER iv
+
+% iv   computes the iv-value of the current best design (for definition
+see help I-optimal).
+% iv v.4.20.best  computes the iv-value of the named design.
+% iv lib.a  applies iv to everything in an archive.  But it is safer
+to use "check" for this, since iv does not check to see if any
+constraints are satisfied.
+iv requires the moment matrix moments.h as well as other files produced
+by the design program.
+The commands av, bv, etc. are similar to iv but evaluate the av-, bv-, etc.
+values.
+For further information see Sect. 5.3, 12 of the manual.
+See also: help I-optimal, help av, etc., help manual
+TAIL
+HEADER jcheck
+
+% jcheck filename  checks if filename is a legal design for the present
+problem, and if so prints the JV-value.
+% jcheck ../codelib.a|grep -v BAD  searches an archive
+For further information see Sect. 8.2 of the manual.
+See also: help check, etc., help manual
+TAIL
+HEADER jv
+
+% jv   computes jv-value of the current best design (for definition see
+help J-optimal).
+% jv v.4.20.best  computes the jv-value of the named design.
+For further information see Sect. 5.3, 12 of the manual.
+See also: help J-optimal, help iv, help manual
+TAIL
+HEADER kill
+
+% kill moments  terminates the moments program
+% kill designs  terminates the design search
+% kill design   (same)
+% kill design.0 stops only the single process design.0
+For further information see Sect. 8.8 of the manual.
+See also: help manual
+TAIL
+HEADER lib.a
+
+When "design" is run, the best design found is automatically
+stored in an archive file called lib.a in the working directory.
+This is a standard Unix archive file that can be manipulated with
+the ar shell command.  I-optimal designs in the archive are named v.D.R.T,
+where D is the geometric or internal dimension,
+R is the number of runs or points in the solution,
+and T is the four-letter program tag.  D-optimal designs are named d.D.R.T,
+A-optimal designs a.D.R.T, J-optimal designs j.D.R.T,
+and similarly for the other types.
+For further information see Sect. 4.4, 8.16 of the manual.
+See also: help search, help manual
+TAIL
+HEADER libraries
+
+There are three libraries of designs in Gosset that the user
+will mainly be concerned with (these are Unix archive files):
+o  codelib.a, in the parent directory: see help codelib.a
+o  classic.a, in the parent directory: see help classic.a
+o  lib.a, in the working directory, see help lib.a
+See also help orthogonal-arrays for a description of the netlib
+library of orthogonal-arrays
+TAIL
+HEADER list
+
+% list   lists the current program  ("list" may be abbreviated to "l")
+% list all   lists all the programs in program.log
+% list all | grep '^p'  gives tags and dates of saved programs.
+% list aaax  lists program tagged aaax.
+% list v.3.14.best  prints a design in the internal format  (interp
+is better for this, but requires recompilation for each new problem).
+% list lib.a(v.2.10.aaax)  same, but find design in an archive.
+For further information see Sect. 8.9 of the manual.
+See also: help write, help interp, help manual
+TAIL
+HEADER macros
+
+It is possible to use the m4 macro processor UNIX command
+to define new Gosset commands - see Sect. 8.22 of the manual
+for details.
+See also: help manual
+TAIL
+HEADER manual
+
+A postscript file of the manual (manual.ps) was distributed with Gosset.
+To get the latest version, send email to  netlib@research.att.com  saying
+	send manual.ps from att/math/sloane/gosset
+The manual can also be accessed via ftp or Mosaic: for instructions
+send email to  netlib@research.att.com  saying
+        send getting.stuff from att/math
+TAIL
+HEADER maximal-det
+
+A classical mathematical problem is to find that k x n matrix
+X with entries +1, -1 for which det X' X is maximized.
+In 1985 Galil mentioned that the smallest unsolved case is k = 19, n = 16.
+The Gosset formulation of this problem is
+% 10 discrete x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15
+% 20 model  1+x1+x2+x3+x4+x5+x6+x7+x8+x9+x10+x11+x12+x13+x14+x15
+% compile
+% moments
+% design runs=19 type=D
+(Actually type=I gives the same result.)
+The best matrix we have found after 4000 attempts has
+	det  X' X = 154473467218808012800 = 2^54 5^2 7^3 ,
+which we conjecture is maximal.
+For further information see Sect. 7.12 of the manual.
+See also: help manual
+TAIL
+HEADER maximum
+
+If there is only one function in the model, Gosset will attempt
+to sample it at its maximal value.  So this feature can be used
+to find the maximum of a function.  For example:
+% 10 range x y
+% 20 model exp(-(x-.3)^2-(y-.2)^2)
+% compile
+% moments
+% design
+% interp
+ x      y    
+0.3000 0.2000
+For further information see Sect. 3.12 of the manual.
+See also: help model-nonpoly, help manual
+TAIL
+HEADER measurement-region
+
+The measurement region is the region where we can actually make
+measurements.  It is specified by unprimed variables.  It need not
+be the same as the region where we wish to fit the model, which
+is specified by matching primed variables.
+For further details, see help modeling-region.
+TAIL
+HEADER minimal-designs
+
+Minimal designs:  It is sometimes tempting to try a minimal design,
+one with number of runs equal to the number of unknown coefficients
+in the model - to save money when running the experiment, for example!
+This is the default number of runs in the design command, as in:
+% design n=10
+or
+% design extra=0 n=10
+However, this is extrememly unwise, for many reasons, and we strongly
+advise against it.  Please read the discussion at the end of Sect. 1 
+of the manual!
+For further information see Sect. 1 and 4.1 of the manual.
+See also: help WARNINGS, help design, help runs, help extra, help manual
+TAIL
+HEADER misc
+
+There is a "misc" type that can be used to define constants:
+10 misc T0=75 T1=150
+20 range temp T1 T2
+For further information see Sect. 3.5 of the manual.
+See also: help manual
+TAIL
+HEADER mixtures
+
+Mixtures are specified by constraint lines:
+50 constraint fat+gristle+filler=.75 cheese+milk+whey+yogurt=.25
+60 model (1+fat+gristle+filler+cheese+milk+whey+yogurt)^2
+(Throw all the variables into the model, Gosset will weed out the
+redundant ones.)
+For further information see Sect. 3.6, 3.7 of the manual.
+See also: help examples-mixture, help constraint, help model, help manual
+TAIL
+HEADER model
+
+Models are specified symbolically, by an expression such as
+% 40 model (1+x+y+z)^2-x^2
+Here + means union, and - means "take away if it exists."
+We are dealing with sets, but the meaning of multiplication is
+intended to be obvious: form the products indicated and keep
+one representative of each type of term.
+Thus the above example defines a model containing the terms
+1, x, y, z, x*y, x*z, y^2, y*z and z^2 (but not x^2).
+ 
+A full linear model would be specified by (for example) % 40 model 1+x+y+z
+a full quadratic model by % 40 model (1+x+y+z)^2
+which defines a model containing the terms
+1, x, y, z, x^2, x*y, x*z, y^2, y*z and z^2;
+and a model containing main-effects and interactions only by
+% 100 model (1+x+y+z)^2-x^2-y^2-z^2
+which defines a model containing the terms 1, x, y, z, x*y, x*z and y*z.
+ 
+The 1 is there to guarantee that all lower-order
+terms are included in the model.  This is not essential, and
+% 120 model (x+y+z)^2
+would attempt to specify a model containing only the pure quadratic terms
+x^2, x*y, x*z, y^2, y*z, z^2.
+But this is a non-hierarchical model, and some care is needed when
+using such models - please read the extensive discussion in Sect. 3.7
+of the manual, which we do not repeat here.
+ 
+More general models than polynomials can also be used: see help model-nonpoly
+For further information see Sect. 3.7, 3.12 of the manual.
+See also: help model-nonpoly, help modeling-region, help manual
+TAIL
+HEADER model-nonpoly
+
+Non-polynomial models:
+To specify a model B0 + B1*x + B2*sin(y) + B3*log(y) (say), write
+10 range x y .5 1.2
+20 model 1+1(x)+sin(y)+log(y)
+where 1() is the identity function.  x() is same as 1(x) if x is
+a Gosset variable.
+Partial derivatives will be evaluated numerically, and will call
+the functions just outside the specified range.  To avoid difficulties
+caused by this you can define your own functions, as in
+10 range x y 0 1
+20 model (1+x()+mysqrt(y))^2
+30 code double mysqrt(z) double z; {
+40 code        if(z<0)z=0;
+50 code        return sqrt(z);
+60 code }
+For further information see Sect. 3.12 of the manual.
+See also: help model, help manual
+TAIL
+HEADER modeling-region
+
+The modeling region is the region where we want to fit the model.
+This need not be the same as the measurement region, the region
+where we can actually make measurements.  If it is not the same,
+this is indicated by defining a second set of variables, one for
+each of the original variables, but now marked with primes, which
+specify the modeling region.
+For example,
+% 10 discrete A 5 10 25 50
+% 20 range A' 5 50
+% 30 range B 100 300
+% 40 range C 80 120
+% 50 model(1+A+B+C)^2
+specifies a design in which A can be measured only at the values
+5, 10, 25, 50, while B, C can take any values in their range,
+and we wish to fit a quadratic model over the solid modeling
+region 5<=A<=50, 100<=B<=300, 80<=C<=120.
+Unprimed variables  =  measuring region
+Primed variables    =  modeling region.
+Primed variables not explicitly mentioned coincide by default with
+the corresponding unprimed variables.
+It doesn't matter whether primed or unprimed variables appear in
+the model.
+For further information see Sect. 3.11, 4.3 of the manual.
+See also: help interpolation, help extrapolation, help manual
+
+TAIL
+HEADER modifying-designs
+
+The easiest way to modify a design (e.g. to study the effect
+of rounding off the values to nicer numbers) is to
+use the "interp" command.  The steps are:  use interp to write
+the design on a file, edit the file outside Gosset with an editor,
+put design back into Gosset internal format using "interp invert=1",
+then test the new design.  For example:
+% interp v.32.best > myfile
+(now you could edit myfile from another window using an editor)
+% interp invert=1 myfile > newv.32.best
+Now see if the iv-value has changed appreciably:
+% iv newv.32.best
+For further information see Sect. 5.2 of the manual.
+See also: help interp, help manual
+TAIL
+HEADER moments.h
+
+The moments.h file is a header file containing the moment
+matrix of the modeling region (needed to compute iv-values,
+see help I-optimal), which is computed by the moments command.
+Gosset can work out many moment matrices analytically, others it
+finds by Monte Carlo methods.
+(% ! touch moments.h  is sometimes useful for assuring Gosset that
+moments.h is indeed up-to-date.)
+For further information see Sect. 4.1, 5.2 of the manual.
+See also: help moments, help manual
+TAIL
+HEADER n=
+
+The option "n=" appears in two important commands:
+In the moments command it specifies the number of Monte Carlo samples:
+% moments n=100000    instructs Gosset that if it cannot evaluate
+  the moment matrix exactly, then it should use 100000 Monte Carlo
+  samples to do so (the default is 4000).
+In the design command it specifies the number of attempts to make
+to find a design:
+% design runs=18 n=25  instructs Gosset to look for an 18-run
+  design, taking the best of 25 attempts.
+For further information see Sect. 4.3, 4.4 of the manual.
+See also: help moments, help design, help manual
+TAIL
+HEADER obtaining
+
+The Gosset programs and files can be obtained from netlib.
+Send email to netlib@research.att.com  saying
+	send index from att/math/sloane/gosset
+However, special arrangements must be made to obtain the
+source code itself - please contact  njas@research.att.com
+If you are at Bell Labs the source code is in
+/n/alice//usr/rhh/codemart/codemart.cpio
+TAIL
+HEADER old
+
+% old   loads the last program
+% old aaah  loads program tagged aaah from program.log (minus any start lines,
+which are not saved).
+For further information see Sect. 8.10 of the manual.
+See also: help saving-jobs, help manual
+TAIL
+HEADER optimality-types
+
+See help types
+TAIL
+HEADER orthogonal-arrays
+
+A very extensive library of orthogonal arrays (based on the forth-
+coming book "Orthogonal Arrays" by A. S. Hedayat, N. J. A. Sloane
+and J. Stufken) is available from  netlib@research.att.co  in the
+directory  att/math/sloane/oadir.  To see what is available, send
+email to netlib@research.att.com saying
+	send index from att/math/sloane/oadir
+The files may be accessed via email, ftp or Mosaic.  For instructions,
+send email to netlib@research.att.com saying
+	send getting.stuff from att/math
+A file name oa.N.k.q.t.name indicates an orthogonal array with N runs
+(or rows), k factors (or columns), q levels and strength t.
+
+This library includes an extensive collection of Plackett-Burman
+designs (also called Plackett-Burman-Rao designs or Hadamard designs):
+these are saturated resolution III or IV two-level designs.  The library
+gives them in the form where they have 2M runs, M factors and strength 3 
+resolution IV), forming an orthogonal array oa.2M.M.2.3.name.
+The library contains a complete table of these designs for M <= 24,
+and at least one example for every M <= 200.
+The smaller designs are also available as resolution III designs as
+orthogonal arrays oa.M.M-1.2.2.name.
+
+For example, to obtain the design with 12 runs, 11 factors and strength 2,
+send email to netlib@research.att.com saying
+	send oa.12.11.2.2 from att/math/sloane/oadir
+TAIL
+HEADER output-to-file
+
+To put something on a file:
+list >WED1
+write >WED2
+interp >WED3
+iv >WED4
+for example save the current program, the current program minus its line
+numbers, the current best design, and its iv value, respectively,
+in 4 files.
+(Note:  private files should have upper-case names, see help cleanup)
+For further information see Sect. 8.11 of the manual.
+See also: help list, help write, help interp, help iv, help pipes, help manual
+TAIL
+HEADER packings
+
+To search for a packing of N points, use
+40 model a+b+c+d   [any model that involves all the variables]
+and
+% design type=P runs=N
+This attempts to minimize the pv-value of the design, defined to be
+the reciprocal of the minimal distance between points.
+For further information see Sect. 4.11, 7.20, 12 of the manual.
+See also: help design, help types, help pv, help manual
+TAIL
+HEADER pcheck
+
+% pcheck filename  checks if filename is a legal design for the present
+problem, and if so prints the PV-value (which tells how good a packing it is).
+% pcheck ../codelib.a|grep -v BAD  searches an archive
+For further information see Sect. 8.2 of the manual.
+See also: help check, etc., help packings, help PV-value, help manual
+TAIL
+HEADER pipes
+
+To pipe something to a shell command:
+interp | mail mary
+interp | tail -27 | sort +0nr +1nr +2nr | mail john
+Warning: interp | more  is not allowed.
+For further information see Sect. 8.11 of the manual.
+See also: help output-to-file, help manual
+
+TAIL
+HEADER primed-variables
+
+When the modeling and measurement regions are different, primed
+variables specify the modeling region.
+See: help modeling-region.
+TAIL
+HEADER processors
+
+"processors" specifies how many processors to use when searching
+for a design on a multiprocessor machine.  For example:
+design runs=20 n=100 processors=2
+would make 100 attempts at finding a good 20-run design using 2 processors.
+(Be considerate!)
+For further information see Sect. 4.4 of the manual.
+See also: help design, help manual
+TAIL
+HEADER program.log
+
+Each working sub-directory has a file "program.log" in which
+is stored a copy of every successfully-compiled problem
+(omitting any start lines).
+The file lists programs, dates and tags.
+The user may edit program.log if necessary. Program names are expected
+to start with p. and end with four lower-case letters.
+(The editing must be done from outside gosset, though, since
+there is no mechanism for calling an editor from inside the program.)
+For further information see Sect. 4.2, 4.4 of the manual.
+See also: help manual
+TAIL
+HEADER program=
+
+The "program=" option in the "design" command controls the
+method used to search for the design.  The general user will
+only need to use this option in order to tell Gosset to look
+for a design in the pre-computed library, as in
+% design runs=18 program=lib
+The search command specifies which libraries are to be searched.
+For further information see Sect. 4.4-4.6 of the manual.
+See also: help design, help search, help library, help manual
+TAIL
+HEADER prompt
+
+prompt %   defines % to be the prompt symbol. 
+(some people like a prompt, some do not!  take your pick)
+For further information see Sect. 8.12 of the manual.
+See also: help manual
+TAIL
+HEADER put
+
+There is no "put" command in Gosset, since the shell "ar" command
+can be used.  For example:
+% !ar r lib.a E.15.16.d*
+For further information see Sect. 8.7 of the manual.
+See also:  help get, help library, help manual, man ar
+TAIL
+HEADER pv
+
+% pv   computes pv-value of the current best design (for definition see
+help packings).
+% pv v.4.20.best  computes the pv-value of the named design.
+See also: help packings, help iv, help manual
+TAIL
+HEADER pv-value
+
+The PV-value of a set of points is the reciprocal of the minimal
+distance between the points.
+For further information see Sect. 4.11, 12 of the manual.
+See also: help packings, help pcheck, help PV, help manual
+TAIL
+HEADER qualitative
+
+Two-level qualitative variables can be treated as 2-level
+discrete quantitative variables (see: help discrete).
+There are several ways to handle multi-level discrete
+qualitative variables.  Three detailed examples can be found
+in Sects. 7.21.1, 7.21.2, 7.21.3 of the manual.
+See also: help manual
+TAIL
+HEADER quantitative
+
+Quantitative variables may be specified by "range", "sphere"
+or "discrete" lines.
+For further information see Sect. 3 of the manual.
+See also: help range, help sphere, help discrete, help constraint,
+help manual
+TAIL
+HEADER quit
+
+quit  exits gosset
+For further information see Sect. 8.13 of the manual.
+See also: help manual
+TAIL
+HEADER range
+
+10 range Temp 80 150  specifies that Temp is a continuous variable
+ranging from 80 to 150
+20 range a b c        specifies that a,b,c are continuous variables
+ranging from -1 to +1 (the default).
+For further information see Sect. 3.3 of the manual.
+See also: help sphere, help discrete, help constraint, help manual
+TAIL
+HEADER read
+
+To read something from a file:
+<SOMEFILE  takes input from a file, just as if it was typed at the terminal.
+<# SOMEFILE  takes input from a file, numbering the lines 10, 20, ..., so
+these lines go into the current program.
+(Note:  private files should have upper-case names, see help cleanup)
+For further information see Sect. 8.14 of the manual.
+See also: help output-to-file, help list, help write, help pipes, help manual
+
+TAIL
+HEADER readme
+
+An official readme file was distributed with Gosset.
+To get the latest version, send email to  netlib@research.att.com  saying
+	send readme from att/math/sloane/gosset
+This file can also be accessed via ftp or Mosaic: for instructions
+send email to  netlib@research.att.com  saying
+        send getting.stuff from att/math
+See also: help HOW-TO-USE, help manual
+TAIL
+HEADER renum
+
+renum  renumbers the lines in the current program.
+renum 100   renumbers them starting at 100
+renum 100 20  renumbers them starting at 100 with increments of 20
+For further information see Sect. 8.15 of the manual.
+See also: help manual
+TAIL
+HEADER restarting-jobs
+
+A common way to resume work on a problem (after leaving the previous
+session with a "quit") is as follows:
+$ gosset 'cflags none' 'prompt %'
+% cd workdir
+% old    [loads the previous problem]
+% list   [just to check the problem]
+% design runs=20 n=25    [search for a new design]
+For further information see Sect. 8.10 of the manual.
+See also: help HOW-TO-USE, help manual
+TAIL
+HEADER rounding-values
+
+For instructions on modifying a design, for instance to check
+the effect of rounding off the design points to nicer numbers,
+see: help modifying-designs
+
+Another approach:  after producing an optimal design, and noticing that
+the values taken by the variables are restricted to (say) 5 more-or-less
+equally spaced values for each variable - this is common for quadratic
+models in particular - try restricting the variables to just these
+values, and produce a new design.  Usually the iv-value will
+not change much.  For an example, see help examples-quadratic
+
+Alternatively, print the design using only 1 or 2 digits of
+precision (with "interp"), read the rounded-off design back in,
+using "interp invert=1", and reevaluate it.  Thus:
+% in v.32.best  (evaluate original design)
+% interp precision=1 v.32.best >new.32.best  (get rounded-off design
+						in human-readable form)
+% interp invert=1 new.32.best >Z.32.best (translate back to internal variables)
+% iv Z.32.best  (evaluate rounded-off design)
+TAIL
+HEADER runs
+
+"runs" specifies the number of experiments in the desired design, as in
+design runs=20 n=12
+which would search for a 20-run design, taking the best of 12 attempts.
+For further information see Sect. 4.4 of the manual.
+See also: help design, help manual
+TAIL
+HEADER samplecv
+
+samplecv lines are used when specifying the covariance
+matrix of the samples when this is not the identity matrix. 
+For further information see Sect. 4.9, 7.17 of the manual.
+See also: help correlated-errors, help manual
+TAIL
+HEADER save
+
+To save something on a file use ">"
+% list >WED1
+% write >WED2
+% interp >WED3
+% iv >WED4
+for example save the current program, the current program minus its line
+numbers, the current best design, and its iv value, respectively, in 4 files.
+(Note:  private files should have upper-case names, see help cleanup)
+For further information see Sect. 8.11 of the manual.
+See also: help list, help write, help interp, help iv, help pipes, help manual
+TAIL
+HEADER search
+
+% search ../codelib.a mylib.a   specifies the library search path
+used when the design command is invoked with  program=lib
+% search ../codelib.a  is the default.
+% search ../codelib.a lib.a  is often useful.
+% search    lists the current search path
+For further information see Sect. 8.16 of the manual.
+See also: help library, help design, help manual
+TAIL
+HEADER set
+
+The "set" specification saves typing:
+200 set A=(x+y+z) B=(d+e)
+210 model (1+A+B)^2-B^2
+For further information see Sect. 3.7 of the manual.
+See also: help manual
+TAIL
+HEADER shell
+
+A line beginning with ! is passed to the shell for execution,
+preceded by  cd working-directory.  There are severe restrictions,
+you cannot use an editor, nor the interrupt command.
+For further information see Sect. 8.17 of the manual.
+See also: help manual
+TAIL
+HEADER simplex
+
+For simplex designs, see  help mixtures
+TAIL
+HEADER sphere
+
+To define variables that together lie within a sphere (or ball):
+10 sphere x y z
+says x,y,z lie in the sphere of radius 1 centered at the origin.
+20 sphere d e center 2 -1 radius .5
+says d,e lie in the sphere of radius .5 centered at 2, -1.
+For further information see Sect. 3.3 of the manual.
+See also: help covariant, help range, help discrete, help constraint,
+help manual
+TAIL
+HEADER start-points
+
+"start" lines specify points that the program should use as starting
+values for the search.  Useful for checking if other peoples designs
+can be improved!
+For example
+40 start x=1 y=-1 z=1
+For further information see Sect. 3.9 of the manual.
+To start up Gosset, see help HOW-TO-USE.
+See also: help input-from-file, help use-points, help manual
+TAIL
+HEADER status
+
+"status" (abbreviation "s") tells what is running asynchronously,
+and how it is progressing.  For example;
+% status
+  pid  etime
+27472     20 input daemon
+27512      4 design.0 v 136 steps IV=0.41283948458304
+indicates that a design is running on processor 0, with pid 27512.
+It has been running for a wall-clock time of 4 seconds, has advanced
+136 steps, and the average prediction variance is now 0.412839....
+It is running subprogram v of design.
+The latter piece of information comes from the file vtrace.0,
+which gives a step-by-step listing of what design is doing.
+The corresponding information about moments comes from a file moments.prog.
+For further information see Sect. 6.2 of the manual.
+See also: help controlling-search, help manual
+TAIL
+HEADER tag
+
+Each successfully compiled program is assigned a tag, a 4-letter
+sequence starting at aaaa in each working directory.
+% tag   if the current program is the same as a saved program in
+program.log, it reports the tag of that program, otherwise
+it reports `unknown'.
+For further information see Sect. 8.18 of the manual.
+See also: help manual
+TAIL
+HEADER tiny
+
+% design runs=18 n=10 tiny=1e-5
+sets the smallest step size in the search process for designs to 1e-5.
+The default is tiny=1e-8, which is probably too small for day-to-day use.
+For further information see Sect. 4.4 of the manual.
+See also: help design, help steps, help manual
+TAIL
+HEADER trace
+
+% trace design.0 or trace 0  reads through the design progress
+file vtrace.0 and extracts the design program= names,
+number of steps and final iv- or dv-value etc., from each stage.
+ 
+"trace" (abbreviation t) works on a design that is running or has completed.
+The information is the same as in the output from watch or status,
+but everything is listed, not just the current state.
+This command is useful in analyzing what happens in the complex
+programs used for example with constrained discrete variables
+(cf. Sects. 4.6, 4.7 of the manual).
+ 
+% trace 0 1 2 3 4 does traces on designs from processors $0$ through $4$.
+% trace alone attempts to trace all the interesting processors.
+For further information see Sect. 6.5 of the manual.
+See also: help controlling-search, help status, help watch, help manual
+TAIL
+HEADER types
+
+The following types of optimality criteria are presently available:
+I-, A-, D-, E-optimality (I-optimality is recommended)
+J-, B-, C-, F-, which are I-, A-, D-, E-optimal given that
+you may lose one of the runs.  These are specified in the "design"
+command, as in
+% design type=D runs=18 n=10
+The default type is the last one used, or type=I if none has yet
+been specified.
+If no model is available you can look for a packing of 18
+points instead, with  % design type=P runs=18 n=10
+For further information see Sect. 4, 12 of the manual.
+See also: help I-optimal, etc., help packings, help block-designs,
+help correlated-errors, help manual
+TAIL
+HEADER unprimed-variables
+
+When the modeling and measurement regions are different, unprimed
+variables specify the measurement region.
+See: help modeling-region.
+TAIL
+HEADER unwait
+
+"unwait" undoes a "wait" command.
+For further information see Sect. 8.21 of the manual.
+See also: help wait, help manual
+TAIL
+HEADER use-points
+
+"use" lines specify points that are required to be part of the design.
+For example
+40 use x=.5 y=.7 material="plastic"
+(Inequality constraints may be violated by such points, but all
+equality constraints must be satisfied.)
+For further information see Sect. 3.8 of the manual.
+See also: help manual
+TAIL
+HEADER values
+
+Example:  20 discrete rice 20 40 #values 5
+specifies that the discrete variable  rice  should take 5 equally 
+spaced values between 20 and 40 .  It is equivalent to
+20 discrete rice 20 25 30 35 40
+For further information see Sect. 3.4 of the manual.
+See also: help examples-quadratic, help manual
+TAIL
+HEADER version
+
+% version    reports the version of Gosset being used.
+TAIL
+HEADER wait
+
+"wait" causes no further input to be read until moments or design finishes.
+Essential when running batch jobs.
+For further information see Sect. 8.20 of the manual.
+See also: help batch-jobs, help manual
+TAIL
+HEADER watch
+
+"watch" does a status command occasionally and looks for lines
+that match the text it has been told to watch for.
+ 
+watch design, watch design.0 or watch moments are
+obvious applications of this command.  When one of these lines is
+found in the status output, that line is printed.
+ 
+watch design time=30 instructs it to do this every 30 seconds,
+the default.
+ 
+watch design is useful in monitoring how designs are progressing,
+so that we can type kill design or examine design when it is appropriate.
+ 
+watch or watch off turns the watch mechanism off.
+ 
+A common error is to type  watch designs, which has no effect,
+instead of  watch design.
+For further information see Sect. 6.3 of the manual.
+See also: help controlling-search, help status, help manual
+TAIL
+HEADER write
+
+% write   lists the current program, omitting line numbers
+% write >BILL.RUSHJOB  saves current program on a file, omitting line numbers
+% list    is similar, but includes line numbers.
+For further information see Sect. 8.10 of the manual.
+See also: help list, help manual
+TAIL

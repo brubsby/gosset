@@ -1,0 +1,656 @@
+<html>
+<head>
+<title>Gosset home page</title>
+</head>
+
+<BODY BACKGROUND="http://www.research.att.com/~njas/banners/www_tile.gif">
+<center><IMG SRC="http://www.research.att.com/~njas/banners/Gosset.gif" alt="Gosset"></center>
+
+<center><h2>GOSSET: A GENERAL-PURPOSE PROGRAM FOR DESIGNING EXPERIMENTS</h2></center><p>
+<center>
+<a href="mailto:njas@research.att.com">N. J. A. Sloane</a> and R. H. Hardin
+<br>
+Internet and Network Systems Research Center,
+<br>
+AT&T Shannon Labs, Florham Park, N.J. 07932-0971  U.S.A.
+</center>
+<p>
+
+This is the home page for Gosset. It contains sections called  
+<ul>
+<li> <a href="index.html#OV"><STRONG>OVERVIEW OF GOSSET</STRONG></a> </li> <br>
+<li> <a href="index.html#GF"><STRONG>GETTING THE FILES</STRONG></a> </li> <br>
+<li> <a href="index.html#IN"><STRONG>INSTALLATION</STRONG></a> </li> <br>
+<li> <a href="index.html#PS99"><STRONG>UPDATES AND BUG FIXES</STRONG></a> </li> <br>
+<li> <a href="index.html#AP"><STRONG>APPLICATIONS</STRONG></a> </li> <br>
+<li> <a href="index.html#FI"><STRONG>FOR FURTHER INFORMATION</STRONG></a> </li> <br>
+<li> <a href="index.html#CO"><STRONG>COPYRIGHT</STRONG></a> </li> <br>
+</ul>
+<p>
+Last modified May 07, 2003.
+<p>
+This replaces the &quot;README&quot; file that was included
+with older releases of Gosset.
+
+<center><IMG SRC="http://www.research.att.com/~njas/banners/BlueLine.gif" BORDER=0> </center><p>
+
+<center><h3><a NAME="OV"><STRONG>OVERVIEW OF GOSSET</STRONG></a></h3></center>
+
+Gosset is a flexible and powerful program for constructing experimental designs.<br>
+It runs under Unix, Linux and Mac OS X.<br>
+The following are some of its features.
+<p>
+<ul>
+
+<li>
+Variables may be discrete or continuous (or both).
+Discrete variables may be numeric or symbolic (or both).
+Continuous variables may range over a cube or a ball (or both).
+</li>
+<p>
+
+<li>
+The variables may be required to satisfy linear equalities or inequalities.
+</li>
+<p>
+
+<li>
+The model to be fitted may be any low degree polynomial (e.g. a quadratic).
+Much more general models can also be used - see Section 3.12
+of the manual.
+</li>
+<p>
+
+<li>
+The number of observations is specified by the user.
+</li>
+<p>
+
+<li>
+The design may be required to include a specified set of points.
+(so a sequence of designs can be found, each of which is optimal
+given that the earlier measurements have been made).
+</li>
+<p>
+
+<li>
+The region where the model is to be fitted need not be the same as
+the region where measurements are to be made
+(so the designs can be used for extrapolation).
+</li>
+<p>
+
+<li>
+The following types of designs can be requested: I-, A-, D- or E-optimal,
+the same but with protection against loss of one trial,
+or packings (if no model is available).
+</li>
+<p>
+
+<li>
+Blocked designs and designs with correlated errors can also be obtained.
+</li>
+<p>
+
+<li>
+The algorithm is powerful enough to routinely minimize functions
+of 1000 variables (e.g. can find optimal or nearly optimal designs
+for a quadratic model involving 12 variables).
+</li>
+<p>
+
+<li>
+An extensive library of precomputed optimal designs
+is included for linear and quadratic designs in the cube,
+ball and simplex, involving up to 14 variables.
+</li>
+<p>
+
+<li>
+The user does not have to specify starting points for the search.
+The user also has control over how much effort is expended by the algorithm,
+and can if desired monitor the progress of the search.
+</li>
+<p>
+
+<li>
+Applications so far include VLSI production, conductivity of diamond films,
+growth of protein crystals, flow through a catalytic converter,
+laser welding, etc.
+</li>
+</ul>
+<p>
+
+Gosset is described in more detail in the following documents.
+<ul>
+<li>
+R. H. Hardin and N. J. A. Sloane,
+&quot;Gosset: A General-Purpose Program for Constructing
+Experimental Designs (Second Edition)&quot;
+[<a href="http://www.research.att.com/~njas/doc/manual.ps">postscript file</a>],
+2003.
+(Also included with the source files.)<br>
+[When viewing this postscript file with ghostview, set the 
+&quot;PageSize&quot; option, the 6th button at the top,
+to &quot;Letter&quot; rather than
+&quot;Automatic&quot; or &quot;BBox&quot;]
+</li>
+<p>
+
+<li>
+R. H. Hardin and N. J. A. Sloane, &quot;A New Approach
+to the Construction of Optimal Designs&quot;, J. Statistical
+Planning and Inference, vol. 37, 1993, pp. 339-369
+[<a href="http://www.research.att.com/~njas/doc/design.txt">Abstract</a>,
+<a href="http://www.research.att.com/~njas/doc/design.ps">postscript</a> or
+<a href="http://www.research.att.com/~njas/doc/design.pdf">pdf</a>].
+<p>
+</li>
+
+
+<li>
+R. H. Hardin and N. J. A. Sloane,
+&quot;Computer-Generated Minimal (and Larger) Response Surface Designs: (I) The Sphere&quot;
+(<a href="http://www.research.att.com/~njas/doc/doeh.txt">Abstract</a>,
+<a href="http://www.research.att.com/~njas/doc/doeh.pdf">pdf</a>,
+<a href="http://www.research.att.com/~njas/doc/doeh.ps">ps</a>).
+</li>
+<p>
+<li>
+R. H. Hardin and N. J. A. Sloane,
+&quot;Computer-Generated Minimal (and Larger) Response Surface Designs: (II) The Cube&quot;
+(<a href="http://www.research.att.com/~njas/doc/meatball.txt">Abstract</a>,
+<a href="http://www.research.att.com/~njas/doc/meatball.pdf">pdf</a>,
+<a href="http://www.research.att.com/~njas/doc/meatball.ps">ps</a>).</LI>
+</ul>
+<p>
+
+
+<center><IMG SRC="http://www.research.att.com/~njas/banners/BlueLine.gif" BORDER=0> </center><p>
+
+<center><h3><a NAME="GF"><STRONG> GETTING THE FILES </STRONG></a></h3></center>
+
+For a limited time you can download a beta-test version of Gosset at no charge.<p>
+
+We are doing this for several reasons:
+<ul>
+<LI> to collect feedback from users
+</LI>
+<LI> to collect information about applications
+</LI>
+<LI> to encourage the use of Design of Experiments in industry
+</LI>
+</ul><p>
+
+Of course, &quot;anything free comes with no guarantee&quot;.<p>
+
+If you download the program, please send email to Neil Sloane
+at this address: 
+ <a href="mailto:njas@research.att.com">njas@research.att.com</a>,
+giving your name, affiliation, and postal address, for our records.
+<p>
+
+If you find it useful in some real application, or teaching a course, we would
+like to get some comments.  For example, a real-life example of
+how you used it (of course, change any proprietary data).<p>
+
+If you publish anything that makes use of a design that was partly obtained using
+Gosset, please cite Gosset, just as you would acknowledge a design
+that a colleague constructed for you.<p>
+
+The citation could read something like this:<p>
+
+R. H. Hardin and N. J. A. Sloane, 
+GOSSET: A general-purpose program for designing experiments,
+<a href="//www.research.att.com/~njas/gosset/">
+www.research.att.com/~njas/gosset/</a>.<p>
+
+Also we would appreciate it if you could inform us about such a
+paper.<p>
+   
+<h3><font color="red"><strong>The files can be obtained from the ftp site</strong></font></h3>
+<p>
+
+<center><strong>
+<a href="ftp://ftp.research.att.com/">ftp://ftp.research.att.com/</a>
+</strong></center>
+<p>
+You need to obtain two files: 
+<center>
+    <strong>index.html</strong> (this file)  and
+    <strong>codemart.cpio</strong> (about 5 megabytes)
+</center>
+<p>
+
+Go to directory &quot;dist&quot;, then &quot;njas&quot;, then &quot;gosset&quot;,
+where you will find the files.
+
+<p>
+Warning: it seems to take some browsers a long time to
+find this site!
+<p>
+<small>
+Memo to colleagues: if you are inside the Labs firewall,
+you need to set<br>
+&quot;Use Passive FTP (for firewall and DSL modem compatibility)&quot;
+<br>
+This setting is under Tools / Internet Options / Advanced
+</small>
+<p>
+
+<center><IMG SRC="http://www.research.att.com/~njas/banners/BlueLine.gif" BORDER=0> </center><p>
+
+<center><h3><a NAME="IN"><STRONG> INSTALLATION </STRONG></a></h3></center>
+
+
+The following instructions are an updated version of those in Section 9 of the manual.
+<p>
+
+<strong>System administrators please note: if you are installing
+gosset for multiple users, the instructions are slightly different
+- see <a href="index.html#SYS">below</a>.</strong>
+<p>
+
+
+<h4>INSTALLING A PRIVATE COPY OF GOSSET</h4>
+ 
+<OL>
+<LI>First choose a base directory for gosset.<br>
+Subdirectories will be created off this for work on individual problems.
+</li>
+<p>
+
+<LI>Place the files index.html (this file) and
+codemart.cpio in the base directory.
+</LI>
+<p>
+
+<LI>Change directory to the base directory.
+<br>
+To print the manual, which is about 130 pages long, type
+<p>
+$ lp manual.ps
+<p>
+(possibly replacing "lp" by your local printer command, e.g. "lpr").
+<br>
+(If you view this postscript file with ghostview, set the
+&quot;PageSize&quot; option, the 6th button at the top,
+to &quot;Letter&quot; rather than
+&quot;Automatic&quot; or &quot;BBox&quot;)
+</LI>
+<p>
+
+<LI>Extract everything in codemart.cpio :
+<p>
+<center>$ cpio -icu &lt; codemart.cpio</center>
+<p>
+(some users have found that it is necessary to use
+<center>$ cpio -iu &lt; codemart.cpio</center>
+instead)
+<p>
+and compile several files:
+<p>
+
+$ cc -w M*.c -o gosset -lm
+<br>
+$ rm */vtrace */vvv */moments */interp
+<p>
+ 
+(The latter command is needed only if you already
+had a copy of gosset.  It removes some out-of-date files.)
+<p>
+The archive file codelib.a does not need to be touched.
+</LI>
+<p>
+ 
+<LI>To find a design, start by entering gosset :
+<p>
+$ gosset
+<p>
+ 
+The program responds by asking you to name a working subdirectory:
+<p>
+please type 'cd something' to name a local directory for your work
+<p>
+At this point you will probably enter the specifications
+for a new design  -  see Sects. 2, 3, .... of the manual.
+</LI>
+</OL>
+
+
+
+ 
+<h4><a NAME="SYS">INSTALLING GOSSET FOR MULTIPLE USERS</a></h4>
+ 
+<OL>
+<LI>First choose a directory for the gosset source files, say
+/u/g/sources.
+</LI>
+<p>
+
+<LI>Place index.html and codemart.cpio in /u/g/sources
+</LI>
+<p>
+
+<LI>Change directory to /u/g/sources.
+<br>
+To print the manual, which is about 130 pages long, type
+<p>
+$ lp manual.ps
+<p>
+(possibly replacing "lp" by your local printer command, e.g. "lpr").
+<br>
+(If you view this postscript file with ghostview, set the
+&quot;PageSize&quot; option, the 6th button at the top,
+to &quot;Letter&quot; rather than
+&quot;Automatic&quot; or &quot;BBox&quot;)
+<p>
+
+</LI>
+<LI>Extract everything in codemart.cpio :
+<p>
+$ cpio -icu &lt; codemart.cpio
+<p>
+(some users have found that it is necessary to use
+<center>$ cpio -iu &lt; codemart.cpio</center>
+instead)
+<p>
+and compile several files:
+<p>
+$ cc -DGOSSETSRC=\"/u/g/sources\" -DCODELIB=\"/u/g/sources\" M*.c -o gosset -lm
+<p>
+which will create a version of gosset that expects the source files to be in
+/u/g/sources.
+The escapes are necessary on the quotes, because they are part of
+the definition.
+</LI>
+<p>
+ 
+<LI>The executable file gosset can be moved anywhere, say into
+/usr/local/bin , and can be executed from anywhere.
+</LI>
+<p>
+ 
+<LI>Be warned, however - working directories will be created by
+gosset wherever the user is, instead of from a single base
+directory. So the user must exercise some discipline when
+invoking gosset, to avoid chaos in the directory structure.
+<p>
+
+</LI>
+<LI>If gosset was already installed on your system, users should
+execute
+<p>
+$ rm vtrace vvv moments interp
+<p>
+in each working subdirectory, to remove out-of-date files.
+</LI>
+<p>
+
+<LI>The archive file codelib.a does not need to be touched.
+</LI>
+<p>
+
+<LI>When someone wants to find a design, they change to a base
+directory (typically $HOME/gosset), from which working subdirectories
+will be created, and enter gosset:
+<p>
+$ gosset
+<p>
+The program responds by asking them to name a working subdirectory:
+<p>
+please type 'cd something' to name a local directory for your work
+<p>
+At this point they will probably enter the specifications
+for a new design  -  see Sects. 2, 3, .... of the manual.
+</LI>
+</OL>
+
+
+
+ 
+
+
+
+
+<center><IMG SRC="http://www.research.att.com/~njas/banners/BlueLine.gif" BORDER=0> </center><p>
+<center><h3><a NAME="PS99"><STRONG>UPDATES AND BUG FIXES</STRONG></a></h3></center>
+<ul>
+<li>
+The current version (May 07 2003) incorporates several changes
+to fix error messages produced by different C compilers.
+</li>
+<p> 
+<li>
+As C compilers have evolved they have become more picky.<br>
+Running Gosset often produces harmless but irritating warning messages
+from the C compiler.<br>
+To avoid this, we recommend that you
+compile the source files with cc -w (as shown above)<br>
+and that you run Gosset with the command:
+<p>
+<center>
+gosset 'cflags -w'
+</center>
+<p>
+If you forget, and just run  &quot;gosset&quot;, 
+start by typing
+<p>
+cflags -w
+<p>
+and we also usually type
+<p>
+compiler=gcc<br>
+prompt %<br>
+</li>
+<p>
+
+<li>
+<strong>Bill Kappele</strong> (Bill(AT)mathoptions.com) has written a graphical interface
+that creates an input file for Gosset. 
+It can be run in Windows or Unix/Linux.
+A Tcl/Tk interpreter is required.
+It can be found on his
+<a href="http://www.mathoptions.com/software.htm">website</a>
+</li>
+<p>
+</ul>
+
+<center><IMG SRC="http://www.research.att.com/~njas/banners/BlueLine.gif" BORDER=0> </center><p>
+
+<center><h3><a NAME="AP"><STRONG> APPLICATIONS </STRONG></a></h3></center><p>
+There have been three kinds of applications:<p>
+
+<h4>Applications to industrial problems</h4>
+(It is inevitable that the most spectacular applications
+do not get published!)
+<p>
+<ul>
+<li>
+J. Hagen, M. Heinen and W. Salber:
+DOE in der Optimierung von Ottomotoren mit vollvariabler Ventilsteuerung;
+paper for the conference "Design of Experiments in der Motorenentwicklung",
+Haus der Technik, Dec. 2001.
+</li>
+<p>
+
+<LI><a href="http://russell.med.unc.edu/~carter/designs">
+<STRONG>Charles W. Carter</STRONG></a> has used Gosset successfully in designing several
+experiments.
+</LI>
+<p>
+
+<LI><STRONG>Optimization of Resist Formulation and Processing with
+Disulfone Photo Acid Generators Using Design of Experiments</STRONG>,
+O. Nalamasu, A. Freeny, E. Reichmanis, N.J.A. Sloane and L. F. Thompson,
+AT&T Bell Labs Memorandum, 1993.
+</LI>
+<p>
+</ul>
+
+<p>
+<h4>Applications to theoretical understanding of optimal designs</h4>
+
+<ul>
+<li>
+R. H. Hardin and N. J. A. Sloane,
+&quot;Computer-Generated Minimal (and Larger) Response Surface Designs: (I) The Sphere&quot;
+(<a href="http://www.research.att.com/~njas/doc/doeh.txt">Abstract</a>,
+<a href="http://www.research.att.com/~njas/doc/doeh.pdf">pdf</a>,
+<a href="http://www.research.att.com/~njas/doc/doeh.ps">ps</a>).
+</li>
+<p>
+<li>
+R. H. Hardin and N. J. A. Sloane,
+&quot;Computer-Generated Minimal (and Larger) Response Surface Designs: (II) The Cube&quot;
+(<a href="http://www.research.att.com/~njas/doc/meatball.txt">Abstract</a>,
+<a href="http://www.research.att.com/~njas/doc/meatball.pdf">pdf</a>,
+<a href="http://www.research.att.com/~njas/doc/meatball.ps">ps</a>).</LI>
+<p>
+<li>
+Several other papers are in preparation.
+</li>
+</ul>
+
+<p>
+<h4>Applications to mathematical problems</h4>
+
+<ul>
+<LI><STRONG>Packing Lines, Planes, etc.: Packings in Grassmannian Space</STRONG>
+[<a href="http://www.research.att.com/~njas/doc/grass.txt">Abstract</a>,
+<a href="http://www.research.att.com/~njas/doc/grass.ps">postscript</a>, <a href="http://www.research.att.com/~njas/doc/grass.pdf">pdf</a>],
+J. H. Conway, R. H. Hardin and N. J. A. Sloane,
+<EM> Experimental Math.</EM>, 5 (1996), pp. 139-159.
+</LI>
+<p>
+
+<LI><STRONG>Codes (Spherical) and Designs (Experimental)</STRONG>,
+R. H. Hardin and N. J. A. Sloane,
+<EM> Different Aspects of Coding Theory, ed. A. R. Calderbank, AMS Series Proceedings Symposia Applied Math., Vol. 50</EM>,
+1995, pp. 179-206.
+</LI>
+<p>
+
+<LI><STRONG>McLaren's Improved Snub Cube and Other New Spherical Designs in Three Dimensions</STRONG>
+[<a href="http://www.research.att.com/~njas/doc/snub.txt">Abstract</a>,
+<a href="http://www.research.att.com/~njas/doc/snub.ps">postscript</a>, <a href="http://www.research.att.com/~njas/doc/snub.pdf">pdf</a>]
+[note:
+<a href="http://www.research.att.com/~njas/doc/snubfig1a.ps"> Fig. 1a </a> and
+<a href="http://www.research.att.com/~njas/doc/snubfig1a.ps"> Fig. 1b </a>
+are in separate files]
+R. H. Hardin and N. J. A. Sloane,
+<EM>  Discrete and Computational Geometry</EM>,
+15 (1996),
+pp. 429-441.
+</LI>
+<p>
+
+<LI><STRONG>Minimal-Energy Clusters of Hard Spheres</STRONG>
+[<a href="http://www.research.att.com/~njas/doc/duff.txt">Abstract</a>,
+<a href="http://www.research.att.com/~njas/doc/duff.ps">postscript</a>, <a href="http://www.research.att.com/~njas/doc/duff.pdf">pdf</a>]
+[note:
+<a href="http://www.research.att.com/~njas/doc/dufffig11.ps"> Fig. 11 </a>,
+<a href="http://www.research.att.com/~njas/doc/dufffig12.ps"> Fig. 12 </a>
+and "photos" of the putatively optimal clusters of
+<a href="http://www.research.att.com/~njas/doc/clust4_10.gif"> 4 to 10</a> and
+<a href="http://www.research.att.com/~njas/doc/clust13_20.gif"> 13 to 20</a>
+spheres are in separate files],
+by N. J. A. Sloane, R. H. Hardin, T. S. Duff and J. H. Conway,
+<EM> Discrete Computational Geom.</EM>,
+14 (1995),
+pp. 237-259.
+</LI>
+<p>
+
+<LI><STRONG>Expressing
+(a^2 + b^2 + c^2 + d^2 )^2
+as a Sum of 23 Sixth Powers</STRONG>
+[<a href="http://www.research.att.com/~njas/doc/lucas.txt">Abstract</a>,
+<a href="http://www.research.att.com/~njas/doc/lucas.ps">postscript</a>, <a href="http://www.research.att.com/~njas/doc/lucas.pdf">pdf</a>],
+R. H. Hardin and N. J. A. Sloane,
+<EM> Journal of Combinatorial Theory, Series A</EM>,
+68 (1994),
+pp. 481-485.
+Also DIMACS Technical Report 93-54, August 1993.
+</LI>
+<p>
+
+<LI><STRONG>New Spherical 4-Designs</STRONG>
+[<a href="http://www.research.att.com/~njas/doc/spher.txt"> Abstract</a>,
+<a href="http://www.research.att.com/~njas/doc/spher.ps">postscript</a>, <a href="http://www.research.att.com/~njas/doc/spher.pdf">pdf</a>],
+R. H. Hardin and N. J. A. Sloane,
+<EM> Discrete Mathematics</EM>,
+106/107 (1992),
+pp. 255-264,
+(Topics in Discrete Mathematics, vol. 7, "A Collection of Contributions in Honour of Jack Van Lint", ed. P. J. Cameron and H. C. A. van Tilborg, North-Holland,
+1992.).
+</LI>
+<p>
+
+<LI><STRONG>Spherical Designs in Four Dimensions (Extended Abstract)</STRONG>
+[<a href="paris2.txt">Abstract</a>, <a href="paris2.pdf">pdf</a>, <a href="paris2.ps">ps</a>],
+N. J. A. Sloane, R. H. Hardin and P. Cara,
+<EM>Proceedings Information Theory Workshop (Paris, April 2003)</EM>,
+2003.</LI>
+<p>
+
+</ul>
+
+
+<center><IMG SRC="http://www.research.att.com/~njas/banners/BlueLine.gif" BORDER=0> </center><p>
+<center><h3><a NAME="FI"><STRONG>FOR FURTHER INFORMATION </STRONG></a></h3></center>
+For further information contact <br>
+<blockquote>
+		   N. J. A. Sloane <br>
+		   Information Sciences Research Center <br>
+		   Room C-233 <br>
+		   AT&T Shannon Labs <br>
+		   180 Park Avenue <br>
+		   Florham Park NJ 07932-0971 USA <br>
+                   Email address: <a href="mailto:njas@research.att.com">njas@research.att.com</a> <br>
+		   fax:	  973 360 8178
+</blockquote>
+<p>
+
+
+<center><IMG SRC="http://www.research.att.com/~njas/banners/BlueLine.gif" BORDER=0> </center><p>
+<center><h3><a NAME="CO"><STRONG> COPYRIGHT NOTICE </STRONG></a></h3></center>
+Gosset was developed at AT&T during 1991-2003 by
+R. H. Hardin and N. J. A. Sloane, and is copyright 1991-2003
+by R. H. Hardin and N. J. A. Sloane.
+<p><center>
+<img SRC="http://www.research.att.com/~njas/banners/bline.gif" alt=" "><p>
+</center><p>
+
+<p>
+<!-- start of my home page stuff -->
+<center>
+<STRONG>See also:</STRONG> &nbsp;  &nbsp;  &nbsp;  &nbsp; 
+<a href="http:../index.html">
+<STRONG>Neil Sloane's home page</STRONG></a>
+</center>
+<!-- end of my home page stuff -->
+
+<!-- start of end banner stuff -->
+
+<p>
+<hr> <p>
+<div align="center">
+<font face="arial,helvetica" size="-1"> <a href="/">home</a> |
+<a href="/info/">people</a> |
+<a href="/info/Projects">projects</a> |
+<a href="/areas/">research areas</a> |
+<a href="/resources/">resources</a> |
+</font>
+</div>
+<p>
+<a href="/maps/CopyrightNotice2.map"><img ismap
+src="/footers/CopyrightNotice2.gif" width=319 height=58 border="0"
+alt="Copyright and Privacy Notice"></a>
+</p>
+
+<!-- end of end banner stuff -->
+
+</body>
+</html>
+
