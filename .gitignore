@@ -1,0 +1,10 @@
+gosset
+interp
+work/
+*.o
+*.a
+!codelib.a
+!classic.a
+!codelibprog.a
+out.log
+err.log

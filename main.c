@@ -15,6 +15,9 @@ char *program;
 #define NSLIB 100
 char *slib[NSLIB];
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
 #include "version.h"
 struct momsym {
 	char *odd;
@@ -32,7 +35,7 @@ struct xmom {
 int nxmom;
 FILE *popen();
 double *funmul,*funadd;
-FILE *outfd=stdout;
+FILE *outfd;
 int outfdpipe;
 char *prompt;
 int intrprec,intrfmin,intrstart,intruse,intrinvert;
@@ -1323,6 +1326,7 @@ FILE *f;
 main(ac,av)
 char *av[];
 {
+	outfd = stdout;
 options:
 	if(ac>1&&strcmp(av[1],"-echo")==0) {
 		echo=1;
